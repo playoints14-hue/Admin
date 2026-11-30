@@ -4,176 +4,383 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Emirates Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
 :root{
-  --ink:#0a1628;--ink2:#13233d;--navy:#071426;--navy2:#0d2442;
-  --gold:#d6ad5a;--gold2:#f0d28a;--gold3:#9a7430;
-  --blue:#2f6fed;--blue2:#1e4fc4;
-  --bg:#f3f5f9;--card:#ffffff;--line:#e4e9f2;--muted:#6b7689;
-  --green:#12895a;--amber:#b7791f;--red:#d63a3a;
-  --shadow:0 1px 2px rgba(10,22,40,.04),0 8px 24px rgba(10,22,40,.06);
-  --shadow2:0 2px 4px rgba(10,22,40,.05),0 18px 40px rgba(10,22,40,.10);
+  --bg0:#02060f;--bg1:#07101f;--glass:rgba(14,26,50,.62);--glass2:rgba(20,36,68,.55);
+  --surface:#0b1830;--surface2:#101f3d;--surface3:#152850;
+  --line:rgba(232,189,92,.14);--line2:rgba(232,189,92,.28);--hair:rgba(255,255,255,.06);
+  --gold:#ecc46a;--gold2:#fff0bf;--gold3:#b8862f;--gold4:#7a5518;
+  --sapphire:#3a7bff;--sapphire2:#1a3fa8;
+  --emerald:#2fd69a;--emerald2:#0b6a48;
+  --ruby:#ff6677;--ruby2:#9e1a33;
+  --text:#f2f6ff;--text2:#bccbe8;--muted:#7f93bb;
+  --radius:12px;
+  --shadow:0 1px 0 rgba(255,255,255,.05) inset,0 18px 40px -12px rgba(0,0,0,.6);
+  --shadow2:0 1px 0 rgba(255,255,255,.07) inset,0 30px 60px -18px rgba(0,0,0,.75);
+  --glow:0 0 0 1px rgba(236,196,106,.45),0 0 24px rgba(236,196,106,.18);
+  --ring:0 0 0 3px rgba(236,196,106,.28);
+  --metal:linear-gradient(180deg,#fff3c4 0%,#f0c867 38%,#c99436 72%,#e8bb5a 100%);
+  --sapph:linear-gradient(180deg,#5b93ff 0%,#2f67e6 45%,#1a44b3 100%);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font-family:Inter,'Hind Siliguri',system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{
+  background:
+    radial-gradient(1000px 600px at 92% 112%,rgba(184,134,47,.22),transparent 62%),
+    radial-gradient(900px 560px at -6% -12%,rgba(40,90,200,.26),transparent 62%),
+    radial-gradient(700px 500px at 60% 40%,rgba(30,60,130,.12),transparent 70%),
+    linear-gradient(180deg,#040b19,#02060f);
+  background-attachment:fixed;
+  color:var(--text);
+  font-family:'Inter','Hind Siliguri',system-ui,-apple-system,sans-serif;
+  font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  font-feature-settings:"ss01","cv11";
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 button,input,select,textarea{font:inherit;color:inherit}
-h1{font-size:22px;font-weight:800;letter-spacing:-.4px}
-h3{font-size:13px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:var(--ink2);margin-bottom:14px;display:flex;align-items:center;gap:8px}
-h3:before{content:"";width:3px;height:14px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--gold3))}
+::selection{background:rgba(236,196,106,.35);color:#fff}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#3b5694,#22386a);border-radius:9px;border:2px solid transparent;background-clip:padding-box}
+h1{font-size:24px;font-weight:800;letter-spacing:-.4px;background:linear-gradient(100deg,#fff6d6 0%,#f0c867 45%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h3{font-size:12.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--gold2);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+h3:before{content:"";width:4px;height:16px;border-radius:4px;background:var(--metal);box-shadow:0 0 12px rgba(236,196,106,.55)}
 .muted{color:var(--muted);font-size:12.5px}
 .hidden{display:none!important}
 
 /* প্রিলোডার */
-#preloader{position:fixed;inset:0;z-index:999;background:radial-gradient(900px 600px at 50% -10%,#1d3f73 0%,transparent 60%),linear-gradient(160deg,#071426,#0d2442 60%,#0a1d36);display:grid;place-items:center;transition:opacity .45s ease,visibility .45s}
+#preloader{position:fixed;inset:0;z-index:999;background:radial-gradient(700px 500px at 50% -10%,rgba(58,123,255,.25),transparent 60%),radial-gradient(500px 400px at 50% 120%,rgba(184,134,47,.2),transparent 60%),#02060f;display:grid;place-items:center;transition:opacity .5s ease,visibility .5s}
 #preloader.done{opacity:0;visibility:hidden}
-.pl-wrap{display:flex;flex-direction:column;align-items:center;gap:22px}
-.pl-logo{width:72px;height:72px;border-radius:22px;background:linear-gradient(135deg,#f0d28a,#b8862b);display:grid;place-items:center;font-weight:900;font-size:30px;color:#2a1c03;box-shadow:0 0 0 1px #ffffff33,0 18px 40px #d6ad5a44;animation:plPulse 1.6s ease-in-out infinite}
-.pl-name{color:#f3e3b8;font-weight:800;letter-spacing:4px;font-size:13px}
-.pl-bar{width:180px;height:3px;border-radius:3px;background:#ffffff1a;overflow:hidden}
-.pl-bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,transparent,var(--gold2),transparent);animation:plSlide 1.2s ease-in-out infinite}
-@keyframes plPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.pl-wrap{display:flex;flex-direction:column;align-items:center;gap:24px}
+.pl-logo{width:84px;height:84px;border-radius:26px;background:var(--metal);display:grid;place-items:center;font-weight:900;font-size:34px;color:#2a1c03;box-shadow:0 0 0 1px rgba(255,240,191,.5),0 0 0 10px rgba(236,196,106,.08),0 24px 60px rgba(236,196,106,.35);animation:plPulse 1.8s ease-in-out infinite}
+.pl-name{background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800;letter-spacing:6px;font-size:13px}
+.pl-bar{width:220px;height:2px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.pl-bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,transparent,var(--gold2),transparent);animation:plSlide 1.3s ease-in-out infinite}
+@keyframes plPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 @keyframes plSlide{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
-.skel{position:relative;overflow:hidden;background:#eef2f8;border-radius:14px;min-height:64px}
-.skel:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffffaa,transparent);transform:translateX(-100%);animation:shimmer 1.3s infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes shimmer{100%{transform:translateX(100%)}}
+@keyframes glowPulse{0%,100%{opacity:.55}50%{opacity:1}}
+.skel{position:relative;overflow:hidden;background:var(--surface2);border-radius:16px;min-height:64px}
+.skel:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);transform:translateX(-100%);animation:shimmer 1.4s infinite}
 
 /* লগইন */
-.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(900px 520px at 12% -12%,#2a5aa8 0%,transparent 60%),radial-gradient(700px 420px at 100% 110%,#8a6320 0%,transparent 55%),linear-gradient(160deg,#071426,#0d2442)}
-.login{width:100%;max-width:400px;background:#fff;border-radius:24px;padding:36px 32px;box-shadow:0 40px 90px rgba(0,0,0,.45);position:relative;overflow:hidden}
-.login:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--gold3),var(--gold2),var(--gold3))}
-.login .logo{width:60px;height:60px;border-radius:18px;background:linear-gradient(135deg,#f0d28a,#b8862b);display:grid;place-items:center;font-weight:900;font-size:26px;color:#2a1c03;margin-bottom:18px;box-shadow:0 12px 26px #d6ad5a55}
-.login h1{margin-bottom:4px}
-.login p{margin-bottom:24px}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;position:relative;z-index:1}
+.login{width:100%;max-width:440px;background:linear-gradient(180deg,rgba(22,40,78,.8),rgba(10,20,40,.9));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line2);border-radius:24px;padding:44px 38px;box-shadow:var(--shadow2),0 0 80px rgba(236,196,106,.08);position:relative;overflow:hidden}
+.login:before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),var(--gold),transparent)}
+.login:after{content:"";position:absolute;right:-90px;top:-90px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(236,196,106,.18),transparent 70%);pointer-events:none}
+.login .logo{width:66px;height:66px;border-radius:20px;background:var(--metal);display:grid;place-items:center;font-weight:900;font-size:28px;color:#2a1c03;margin-bottom:22px;box-shadow:0 14px 30px rgba(236,196,106,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.login h1{margin-bottom:6px}
+.login p{margin-bottom:28px}
 .login label{margin-top:4px}
-.login input{width:100%;margin-bottom:14px}
-.login .btn{width:100%;padding:14px;margin-top:6px}
-.err{color:var(--red);font-size:13px;min-height:18px;margin-top:10px}
+.login input{width:100%;margin-bottom:16px}
+.login .btn{width:100%;height:50px;margin-top:8px;font-size:15px}
+.err{color:var(--ruby);font-size:13px;min-height:18px;margin-top:12px}
 
 /* লেআউট */
-.app{display:grid;grid-template-columns:268px 1fr;min-height:100vh}
-.side{position:sticky;top:0;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#071426 0%,#0d2442 100%);color:#fff;padding:24px 16px 18px;display:flex;flex-direction:column;border-right:1px solid #ffffff10}
-.brand{display:flex;align-items:center;gap:13px;padding:4px 8px 22px;margin-bottom:10px;border-bottom:1px solid #ffffff14}
-.brand .mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#f0d28a,#b8862b);display:grid;place-items:center;font-weight:900;font-size:19px;color:#2a1c03;box-shadow:0 10px 22px #d6ad5a40}
-.brand b{font-size:16px;display:block;letter-spacing:.4px}
-.brand small{color:#9fb6d6;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase}
-.grp{font-size:10px;letter-spacing:1.8px;color:#6f8bb3;font-weight:800;margin:18px 10px 8px;text-transform:uppercase}
+.app{display:grid;grid-template-columns:272px 1fr;min-height:100vh;position:relative;z-index:1}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;padding:24px 16px 18px;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(9,18,38,.92),rgba(4,10,24,.96));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-right:1px solid var(--line2);box-shadow:inset -1px 0 0 rgba(255,255,255,.03),20px 0 60px -30px rgba(0,0,0,.8)}
+.side:after{content:"";position:absolute;right:-1px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(236,196,106,.6),transparent);pointer-events:none}
+.brand{display:flex;align-items:center;gap:14px;padding:4px 8px 22px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.brand .mark{width:48px;height:48px;border-radius:16px;background:var(--metal);display:grid;place-items:center;font-weight:900;font-size:21px;color:#2a1c03;box-shadow:0 0 0 1px rgba(255,240,191,.6),0 12px 28px rgba(236,196,106,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+.brand b{font-size:17px;display:block;letter-spacing:.4px;font-weight:800;background:linear-gradient(100deg,#fff,#f5d27c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700}
+.grp{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:800;margin:22px 12px 9px;text-transform:uppercase;display:flex;align-items:center;gap:10px;opacity:.9}
+.grp:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
 .menu{display:flex;flex-direction:column;gap:5px}
-.menu button{display:flex;align-items:center;gap:12px;width:100%;background:#ffffff06;border:1px solid #ffffff12;color:#c9d8ec;text-align:left;padding:10px 12px;border-radius:12px;cursor:pointer;font-weight:600;font-size:13.5px;transition:all .18s}
-.menu button svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
-.menu button:hover{background:#ffffff12;border-color:#ffffff2a;color:#fff}
-.menu button.on{background:linear-gradient(90deg,#d6ad5a33,#d6ad5a10);border-color:#d6ad5a88;color:#fff;box-shadow:inset 3px 0 0 var(--gold2),0 8px 20px #00000033}
-.menu button.on svg{color:var(--gold2);opacity:1}
-.side .foot{margin-top:auto;padding-top:16px}
+.menu button{position:relative;display:flex;align-items:center;gap:13px;width:100%;height:46px;background:transparent;border:1px solid transparent;color:var(--text2);text-align:left;padding:0 15px;border-radius:14px;cursor:pointer;font-weight:600;font-size:14px;transition:background .25s,color .25s,border-color .25s,box-shadow .25s}
+.menu button svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:var(--gold);transition:transform .3s,filter .3s}
+.menu button:hover{background:rgba(255,255,255,.04);color:#fff;border-color:rgba(236,196,106,.2)}
+.menu button:hover svg{transform:scale(1.12);filter:drop-shadow(0 0 6px rgba(236,196,106,.6))}
+.menu button.on{background:linear-gradient(90deg,rgba(236,196,106,.22),rgba(236,196,106,.06));color:#fff;border-color:rgba(236,196,106,.5);box-shadow:var(--glow);font-weight:700}
+.menu button.on:before{content:"";position:absolute;left:-16px;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--metal);box-shadow:0 0 12px var(--gold)}
+.menu button.on svg{color:var(--gold2);filter:drop-shadow(0 0 6px rgba(236,196,106,.7))}
+.side .foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
 .side .foot button{width:100%}
 
 .main{min-width:0}
-.top{display:flex;justify-content:space-between;align-items:center;padding:22px 30px;background:rgba(255,255,255,.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{display:flex;justify-content:space-between;align-items:center;height:76px;padding:0 34px;background:rgba(5,12,28,.6);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.top:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.6}
 .top .muted{margin-top:3px}
-.top .crumb{font-size:11.5px;color:var(--gold3);font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
-.content{padding:28px 30px 80px;max-width:1180px;animation:fadeUp .35s ease both}
-@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.top .crumb{font-size:10.5px;color:var(--gold);font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px}
+.content{padding:30px 34px 96px;max-width:1260px;animation:fadeUp .5s cubic-bezier(.2,.7,.2,1) both}
 .mobile-bar{display:none}
 
-/* বাটন */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid transparent;border-radius:12px;padding:10px 18px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 1px 0 #ffffff40 inset,0 8px 18px rgba(47,111,237,.25);transition:transform .12s,box-shadow .18s,filter .18s}
-.btn:hover{filter:brightness(1.06);box-shadow:0 1px 0 #ffffff40 inset,0 12px 24px rgba(47,111,237,.32)}
-.btn:active{transform:translateY(1px) scale(.99)}
-.btn.gold{background:linear-gradient(135deg,#f5dc98,#c9963a);color:#2a1c03;box-shadow:0 1px 0 #ffffff80 inset,0 8px 18px rgba(201,150,58,.35)}
-.btn.ghost{background:#fff;color:var(--ink2);border-color:#d5deeb;box-shadow:0 1px 2px rgba(10,22,40,.05)}
-.btn.ghost:hover{border-color:#b8c6dc;background:#fafcff}
-.btn.ok{background:linear-gradient(135deg,#1fae70,#0f7a4e);box-shadow:0 1px 0 #ffffff40 inset,0 8px 18px rgba(18,137,90,.25)}
-.btn.bad{background:linear-gradient(135deg,#ef5350,#c62828);box-shadow:0 1px 0 #ffffff40 inset,0 8px 18px rgba(214,58,58,.25)}
-.btn.sm{padding:7px 13px;font-size:12.5px;border-radius:10px}
+/* বাটন — প্রিমিয়াম মেটাল ও স্যাফায়ার */
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:9px;height:44px;padding:0 22px;border:1px solid rgba(160,200,255,.35);border-radius:var(--radius);font-size:14px;font-weight:700;letter-spacing:.2px;white-space:nowrap;cursor:pointer;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.35);background:var(--sapph);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -2px 0 rgba(0,0,0,.25) inset,0 12px 26px -8px rgba(58,123,255,.6);transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .3s,filter .3s}
+.btn:before{content:"";position:absolute;top:0;bottom:0;left:-80%;width:50%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);transition:left .8s ease;z-index:-1;pointer-events:none}
+.btn:after{content:"";position:absolute;inset:1px 1px auto 1px;height:50%;border-radius:calc(var(--radius) - 2px) calc(var(--radius) - 2px) 40px 40px;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent);z-index:-1;pointer-events:none}
+.btn:hover:before{left:130%}
+.btn:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 -2px 0 rgba(0,0,0,.25) inset,0 18px 34px -8px rgba(58,123,255,.75),0 0 0 4px rgba(58,123,255,.12);filter:brightness(1.06)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn:focus-visible{outline:none;box-shadow:var(--ring),0 12px 26px -8px rgba(58,123,255,.6)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;filter:none}
+.btn.gold{background:var(--metal);color:#2a1c03;text-shadow:0 1px 0 rgba(255,255,255,.4);border-color:rgba(255,240,191,.8);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 -2px 0 rgba(122,85,24,.35) inset,0 12px 26px -8px rgba(236,196,106,.7)}
+.btn.gold:hover{box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 -2px 0 rgba(122,85,24,.35) inset,0 18px 36px -8px rgba(236,196,106,.9),0 0 0 4px rgba(236,196,106,.15)}
+.btn.ghost{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));color:var(--text);border:1px solid rgba(236,196,106,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.btn.ghost:before{background:linear-gradient(105deg,transparent,rgba(236,196,106,.3),transparent)}
+.btn.ghost:hover{border-color:var(--gold);background:rgba(236,196,106,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 4px rgba(236,196,106,.1),0 12px 26px -10px rgba(236,196,106,.5)}
+.btn.ok{background:linear-gradient(180deg,#5ee6b0,#2fd69a 40%,#0b7d55);border-color:rgba(190,255,225,.6);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 -2px 0 rgba(0,0,0,.2) inset,0 12px 26px -8px rgba(47,214,154,.6)}
+.btn.ok:hover{box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 -2px 0 rgba(0,0,0,.2) inset,0 18px 34px -8px rgba(47,214,154,.8),0 0 0 4px rgba(47,214,154,.12)}
+.btn.bad{background:linear-gradient(180deg,#ff8c99,#ff5a6b 42%,#b3203a);border-color:rgba(255,200,208,.6);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 -2px 0 rgba(0,0,0,.2) inset,0 12px 26px -8px rgba(255,90,107,.6)}
+.btn.bad:hover{box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 -2px 0 rgba(0,0,0,.2) inset,0 18px 34px -8px rgba(255,90,107,.8),0 0 0 4px rgba(255,90,107,.12)}
+.btn.sm{height:36px;padding:0 15px;font-size:13px;border-radius:10px}
 
 /* ইনপুট */
-input,select,textarea{background:#fff;border:1px solid #d5deeb;border-radius:12px;padding:10px 13px;width:100%;outline:none;transition:border .15s,box-shadow .15s}
-input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,111,237,.14)}
-label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:7px;font-weight:800;letter-spacing:.4px;text-transform:uppercase}
+input,select,textarea{background:rgba(6,14,32,.7);border:1px solid rgba(120,150,210,.22);border-radius:var(--radius);padding:0 15px;height:46px;width:100%;outline:none;color:var(--text);box-shadow:inset 0 1px 2px rgba(0,0,0,.3);transition:border .2s,box-shadow .2s,background .2s}
+textarea{padding:12px 15px;height:auto;resize:vertical}
+input::placeholder,textarea::placeholder{color:#55688f}
+select option{background:#0b1830;color:var(--text)}
+input:hover,select:hover,textarea:hover{border-color:rgba(236,196,106,.35)}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);background:rgba(10,22,46,.9);box-shadow:0 0 0 3px rgba(236,196,106,.18),0 0 20px rgba(236,196,106,.12)}
+input[type=checkbox]{width:18px;height:18px;padding:0;accent-color:var(--gold)}
+label{display:block;font-size:11px;color:var(--muted);margin-bottom:9px;font-weight:700;letter-spacing:.7px;text-transform:uppercase}
 
 /* কার্ড */
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:18px;box-shadow:var(--shadow);position:relative}
+.card{position:relative;background:linear-gradient(180deg,rgba(20,36,70,.7),rgba(9,18,38,.8));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:20px;box-shadow:var(--shadow);overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,rgba(236,196,106,.5),transparent)}
 .card.flat{box-shadow:none}
-.hero{background:linear-gradient(125deg,#071426 0%,#0d2442 52%,#1b3f72 100%);color:#fff;border-radius:24px;padding:30px 32px;margin-bottom:20px;position:relative;overflow:hidden;box-shadow:var(--shadow2);border:1px solid #d6ad5a40}
-.hero:before{content:"";position:absolute;right:-80px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#d6ad5a4d,transparent 70%)}
-.hero:after{content:"";position:absolute;left:-60px;bottom:-110px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#2f6fed40,transparent 70%)}
-.hero small{opacity:.8;font-size:11.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold2)}
-.hero .big{font-size:40px;font-weight:800;margin:8px 0 20px;letter-spacing:-.8px;position:relative;z-index:1}
+.hero{position:relative;overflow:hidden;color:var(--text);border-radius:24px;padding:34px 36px;margin-bottom:24px;background:radial-gradient(500px 280px at 100% 0%,rgba(236,196,106,.25),transparent 70%),radial-gradient(420px 260px at 0% 100%,rgba(58,123,255,.3),transparent 70%),linear-gradient(125deg,#071431,#0c2456 60%,#163a7d);border:1px solid rgba(236,196,106,.35);box-shadow:var(--shadow2)}
+.hero:before{content:"";position:absolute;right:-60px;top:-70px;width:280px;height:280px;border-radius:50%;border:1px solid rgba(236,196,106,.25);box-shadow:0 0 0 40px rgba(236,196,106,.04),0 0 0 80px rgba(236,196,106,.03)}
+.hero small{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gold2)}
+.hero .big{font-size:44px;font-weight:800;margin:10px 0 22px;letter-spacing:-.8px;position:relative;z-index:1;background:linear-gradient(100deg,#fff,#ffe9a8);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .subs{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
-.hero .subs div{background:#ffffff10;border:1px solid #ffffff26;border-radius:16px;padding:12px 18px;min-width:160px;backdrop-filter:blur(6px)}
-.hero .subs small{color:#c8d6ea;letter-spacing:.6px}
-.hero .subs b{display:block;font-size:19px;margin-top:3px}
-.grid-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
-.stat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s}
-.stat:hover{transform:translateY(-2px);box-shadow:var(--shadow2)}
-.stat .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;margin-bottom:14px;box-shadow:0 8px 18px rgba(10,22,40,.18)}
-.stat .ic svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.stat span{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.2px}
-.stat b{display:block;font-size:24px;margin-top:4px;letter-spacing:-.4px}
-.stat small{color:var(--muted);font-size:12px}
-.g-gold{background:linear-gradient(135deg,#f0d28a,#b8862b)}
-.g-blue{background:linear-gradient(135deg,#4d8cf6,#1e4fc4)}
-.g-green{background:linear-gradient(135deg,#2bbf80,#0f7a4e)}
-.g-amber{background:linear-gradient(135deg,#f6b53c,#c27a12)}
-.g-violet{background:linear-gradient(135deg,#9d7cf6,#5b3cc4)}
-.g-navy{background:linear-gradient(135deg,#2d4a78,#0d2442)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.hero .subs div{background:rgba(255,255,255,.06);border:1px solid rgba(236,196,106,.25);border-radius:16px;padding:14px 20px;min-width:170px;backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.hero .subs small{color:var(--text2);letter-spacing:.8px}
+.hero .subs b{display:block;font-size:20px;margin-top:4px}
+
+.grid-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-bottom:24px}
+.stat{position:relative;overflow:hidden;min-height:132px;padding:22px 24px;border-radius:20px;color:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 20px 40px -14px rgba(0,0,0,.7);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.stat:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 28px 50px -14px rgba(0,0,0,.8)}
+.stat:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.3),transparent 50%),radial-gradient(circle at 0% 110%,rgba(0,0,0,.25),transparent 55%);pointer-events:none}
+.stat:after{content:"";position:absolute;right:-40px;bottom:-40px;width:130px;height:130px;border-radius:50%;border:1px solid rgba(255,255,255,.2);box-shadow:0 0 0 22px rgba(255,255,255,.04);pointer-events:none}
+.stat .ic{position:relative;z-index:1;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);margin-bottom:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 18px rgba(0,0,0,.25);animation:floaty 3.4s ease-in-out infinite}
+.stat .ic svg{width:21px;height:21px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(255,255,255,.5))}
+.stat span,.stat b,.stat small{position:relative;z-index:1}
+.stat span{display:block;font-size:12px;font-weight:700;color:rgba(255,255,255,.92);letter-spacing:.3px}
+.stat b{display:block;font-size:26px;margin-top:5px;font-weight:800;letter-spacing:-.4px;font-variant-numeric:tabular-nums;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.stat small{color:rgba(255,255,255,.78);font-size:12px}
+.stat:has(.g-blue){background:linear-gradient(135deg,#5b9bff 0%,#2a64e6 50%,#183fa3 100%)}
+.stat:has(.g-green){background:linear-gradient(135deg,#4ae3a6 0%,#1fb57b 50%,#0a6b47 100%)}
+.stat:has(.g-amber){background:linear-gradient(135deg,#ffc463 0%,#f0932a 50%,#b5560a 100%)}
+.stat:has(.g-violet){background:linear-gradient(135deg,#c09bff 0%,#7b4ef0 50%,#4a22a8 100%)}
+.stat:has(.g-gold){background:linear-gradient(135deg,#fff0bf 0%,#e8bb5a 50%,#8f6322 100%);color:#2a1c03}
+.stat:has(.g-gold) span,.stat:has(.g-gold) small{color:rgba(42,28,3,.82)}
+.stat:has(.g-gold) b{color:#2a1c03;text-shadow:none}
+.stat:has(.g-gold) .ic{background:rgba(42,28,3,.12);border-color:rgba(42,28,3,.25)}
+.stat:has(.g-gold) .ic svg{stroke:#2a1c03}
+.stat:has(.g-navy){background:linear-gradient(135deg,#3a5a92 0%,#15284f 60%,#0a1733 100%)}
+.stat:has(.g-red){background:linear-gradient(135deg,#ff8a96 0%,#ff4d62 50%,#a51a31 100%)}
+.stat:has(.g-teal){background:linear-gradient(135deg,#5fe9df 0%,#1bb6ad 50%,#086e69 100%)}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.line{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-top:14px}
+.line{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-top:14px}
 .line>div{flex:1;min-width:150px}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px;align-items:center}
-.empty{color:var(--muted);text-align:center;padding:48px 20px;background:#fff;border:1px dashed #c7d3e6;border-radius:20px}
-.listRow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;align-items:center;padding-top:18px;border-top:1px solid var(--line)}
+.empty{position:relative;color:var(--muted);text-align:center;padding:56px 24px;background:radial-gradient(300px 160px at 50% 0%,rgba(58,123,255,.12),transparent 70%),rgba(8,16,34,.5);border:1px dashed rgba(236,196,106,.25);border-radius:20px}
+.empty svg{width:48px;height:48px;stroke:var(--gold);fill:none;stroke-width:1.5;margin:0 auto 12px;display:block;filter:drop-shadow(0 0 10px rgba(236,196,106,.45));animation:floaty 2.8s ease-in-out infinite}
+.listRow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 8px;border-bottom:1px solid var(--hair);flex-wrap:wrap;transition:background .2s}
+.listRow:hover{background:rgba(236,196,106,.04)}
 .listRow:last-child{border-bottom:0}
-.quick{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-.item{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:12px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;transition:border-color .18s,box-shadow .18s}
-.item:hover{border-color:#c9d6ea;box-shadow:var(--shadow2)}
-.thumb{width:68px;height:68px;border-radius:16px;background:linear-gradient(135deg,#f6f1e2,#eef3fb);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center;flex:none}
+.quick{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.item{position:relative;background:linear-gradient(180deg,rgba(20,36,70,.7),rgba(9,18,38,.8));border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-bottom:14px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;transition:border-color .25s,box-shadow .25s,transform .25s}
+.item:before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 3px 3px 0;background:var(--metal);box-shadow:0 0 10px rgba(236,196,106,.5)}
+.item:hover{border-color:var(--line2);box-shadow:var(--shadow2),0 0 0 1px rgba(236,196,106,.12);transform:translateY(-2px)}
+.thumb{width:66px;height:66px;border-radius:16px;background:linear-gradient(135deg,#132a58,#0a1733);border:1px solid var(--line2);overflow:hidden;display:grid;place-items:center;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
 .thumb img{width:100%;height:100%;object-fit:cover}
-.upl{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
-.chipWrap{display:flex;gap:9px;flex-wrap:wrap;margin-top:6px}
-.chip{display:inline-flex;align-items:center;padding:9px 15px;border-radius:999px;border:1px solid #d5deeb;background:#fff;font-weight:700;cursor:pointer;transition:all .15s;font-size:13px}
-.chip:hover{border-color:var(--gold)}
-.chip.on{background:linear-gradient(135deg,var(--gold2),#c9963a);color:#2a1c03;border-color:#c9963a;box-shadow:0 6px 14px rgba(201,150,58,.3)}
-.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.cbox{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);transition:border-color .18s}
-.cbox:hover{border-color:#c9d6ea}
+.upl{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.chipWrap{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.chip{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:999px;border:1px solid rgba(120,150,210,.25);background:rgba(10,20,42,.6);color:var(--text2);font-weight:600;cursor:pointer;transition:all .2s;font-size:13px}
+.chip:hover{border-color:var(--gold);color:#fff;box-shadow:0 0 14px rgba(236,196,106,.2)}
+.chip.on{background:var(--metal);color:#2a1c03;border-color:rgba(255,240,191,.9);box-shadow:0 8px 20px -6px rgba(236,196,106,.7);font-weight:800}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cbox{display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(180deg,rgba(20,36,70,.7),rgba(9,18,38,.8));border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);transition:border-color .25s,transform .25s}
+.cbox:hover{border-color:var(--gold);transform:translateY(-2px)}
 .cbox .lbl b{display:block;font-size:13.5px}
 .cbox .lbl small{color:var(--muted);font-family:ui-monospace,Menlo,monospace;font-size:11px}
-.swatch{width:50px;height:50px;border-radius:14px;border:0;cursor:pointer;padding:0;background:none;box-shadow:0 0 0 1px #d5deeb,0 8px 16px rgba(10,22,40,.12)}
+.swatch{width:54px;height:54px;border-radius:16px;border:0;cursor:pointer;padding:0;background:none;box-shadow:0 0 0 1px rgba(236,196,106,.3),0 12px 22px rgba(0,0,0,.5);transition:transform .2s}
+.swatch:hover{transform:scale(1.06)}
 .swatch::-webkit-color-swatch-wrapper{padding:0}
-.swatch::-webkit-color-swatch{border:0;border-radius:14px}
-.preview{border-radius:18px;padding:20px;margin-top:16px;border:1px solid var(--line);background:linear-gradient(135deg,#fff,#faf7ef)}
-.badge{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:800;background:#eef3fb;color:#4a5a78;border:1px solid #dce5f3;letter-spacing:.2px}
-.b-pend{background:#fff5e4;color:var(--amber);border-color:#f6dcae}
-.b-ok{background:#e6f7ef;color:var(--green);border-color:#bfe8d3}
-.b-bad{background:#fdecec;color:var(--red);border-color:#f6c6c6}
-.seg{display:inline-flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:5px;margin-bottom:18px;flex-wrap:wrap;box-shadow:var(--shadow)}
-.seg button{border:1px solid transparent;background:transparent;padding:9px 17px;border-radius:11px;font-weight:700;color:var(--muted);cursor:pointer;transition:all .15s}
-.seg button:hover{color:var(--ink2)}
-.seg button.on{background:linear-gradient(135deg,var(--navy2),#1b3f72);color:#fff;box-shadow:0 6px 14px rgba(13,36,66,.3)}
-.tabs-note{font-size:12.5px;color:var(--muted);margin:-6px 0 16px}
-.tx-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}
-.tx-row>div label span{color:var(--gold3);margin-left:6px}
-.search{position:relative;margin-bottom:18px}
-.search input{padding-left:42px;border-radius:14px;box-shadow:var(--shadow)}
-.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2}
+.swatch::-webkit-color-swatch{border:0;border-radius:16px}
+.preview{border-radius:20px;padding:24px;margin-top:18px;border:1px solid var(--line);background:linear-gradient(135deg,#fff,#faf5e6);box-shadow:var(--shadow)}
+.badge{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 12px;border-radius:999px;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.05);color:var(--text2);border:1px solid rgba(255,255,255,.12);letter-spacing:.2px}
+.badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.b-pend{background:rgba(245,184,46,.12);color:#ffd766;border-color:rgba(245,184,46,.35)}
+.b-ok{background:rgba(47,214,154,.12);color:#5fe9b8;border-color:rgba(47,214,154,.35)}
+.b-bad{background:rgba(255,102,119,.12);color:#ff8f9b;border-color:rgba(255,102,119,.35)}
+.seg{display:inline-flex;gap:4px;background:rgba(8,16,34,.7);border:1px solid var(--line);border-radius:16px;padding:5px;margin-bottom:22px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.seg button{height:38px;border:1px solid transparent;background:transparent;padding:0 18px;border-radius:12px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s}
+.seg button:hover{color:#fff;background:rgba(255,255,255,.04)}
+.seg button.on{background:var(--metal);color:#2a1c03;box-shadow:0 6px 16px -6px rgba(236,196,106,.7);font-weight:800}
+.tabs-note{font-size:12.5px;color:var(--muted);margin:-6px 0 18px}
+.tx-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:6px}
+.tx-row>div label span{color:var(--gold);margin-left:6px}
+.search{position:relative;margin-bottom:22px}
+.search input{padding-left:46px;box-shadow:var(--shadow)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:2}
+.hd{display:flex;padding:12px 18px;background:linear-gradient(90deg,rgba(236,196,106,.14),rgba(236,196,106,.04));color:var(--gold2);font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;border-radius:12px 12px 0 0;border-bottom:1px solid var(--line)}
 
-#notice{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:28px;background:linear-gradient(135deg,#071426,#0d2442);color:#fff;border-radius:16px;padding:14px 22px;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;font-weight:700;box-shadow:0 24px 50px rgba(7,20,38,.45);max-width:92%;border:1px solid #d6ad5a77}
+#notice{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:30px;background:linear-gradient(135deg,rgba(14,30,62,.95),rgba(6,14,32,.95));backdrop-filter:blur(14px);color:var(--text);border-radius:16px;padding:15px 24px;z-index:60;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;font-weight:700;box-shadow:0 30px 60px -10px rgba(0,0,0,.8),0 0 0 1px rgba(236,196,106,.6);max-width:92%}
 #notice.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 @media(max-width:900px){
   .app{grid-template-columns:1fr}
-  .side{position:fixed;left:0;top:0;bottom:0;width:282px;z-index:40;transform:translateX(-100%);transition:transform .28s}
+  .side{position:fixed;left:0;top:0;bottom:0;width:290px;z-index:40;transform:translateX(-100%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
   .side.open{transform:translateX(0)}
-  .mobile-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:linear-gradient(100deg,#071426,#0d2442);color:#fff;position:sticky;top:0;z-index:30;border-bottom:1px solid #d6ad5a55}
-  .mobile-bar button{background:#ffffff14;border:1px solid #ffffff33;color:#fff;border-radius:11px;padding:8px 13px;cursor:pointer;font-weight:700}
+  .mobile-bar{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;background:rgba(5,12,28,.85);backdrop-filter:blur(14px);color:var(--text);position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line2)}
+  .mobile-bar button{background:rgba(255,255,255,.05);border:1px solid var(--line2);color:var(--text);border-radius:12px;padding:8px 15px;cursor:pointer;font-weight:700}
   .top{display:none}
-  .content{padding:18px 14px 56px}
-  .grid-stats{grid-template-columns:1fr 1fr}
+  .content{padding:20px 15px 60px}
+  .hero{padding:26px 22px}
+  .hero .big{font-size:34px}
+  .grid-stats{grid-template-columns:1fr 1fr;gap:14px}
   .grid2,.grid3,.cgrid,.tx-row{grid-template-columns:1fr}
 }
+
+/* ===== ডিটেইল ভিউ (প্রিমিয়াম) ===== */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px}
+.profile{position:relative;overflow:hidden;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:26px 28px;border-radius:24px;background:radial-gradient(420px 220px at 100% 0%,rgba(236,196,106,.28),transparent 70%),radial-gradient(360px 220px at 0% 100%,rgba(58,123,255,.32),transparent 70%),linear-gradient(125deg,#071431,#0c2456 60%,#163a7d);border:1px solid rgba(236,196,106,.38);box-shadow:var(--shadow2)}
+.profile:after{content:"";position:absolute;right:-70px;top:-80px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(236,196,106,.25);box-shadow:0 0 0 40px rgba(236,196,106,.04)}
+.p-av{width:80px;height:80px;border-radius:50%;background:var(--metal);color:#2a1c03;display:grid;place-items:center;font-size:34px;font-weight:900;box-shadow:0 0 0 5px rgba(236,196,106,.18),0 14px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.7);flex:none;position:relative;z-index:1}
+.p-info{flex:1;min-width:200px;position:relative;z-index:1}
+.p-info small{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold2);font-weight:800}
+.p-info h2{margin:4px 0 2px;font-size:22px;font-weight:800;color:#fff}
+.p-phone{color:var(--text2);font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.4px}
+.p-tags{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:var(--text2)}
+.tag.gold{background:linear-gradient(90deg,rgba(236,196,106,.32),rgba(236,196,106,.1));border-color:rgba(236,196,106,.6);color:#fff0bf;box-shadow:0 0 14px rgba(236,196,106,.22)}
+.p-bal{position:relative;z-index:1;text-align:right;padding:14px 20px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(236,196,106,.3)}
+.p-bal small{display:block;font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--text2);font-weight:700}
+.p-bal b{display:block;font-size:26px;font-weight:800;margin-top:4px;background:linear-gradient(100deg,#fff,#ffe9a8);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.kp{position:relative;overflow:hidden;border-radius:18px;padding:16px 18px;color:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 16px 30px -14px rgba(0,0,0,.8);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.kp:hover{transform:translateY(-3px)}
+.kp:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.35),transparent 55%);pointer-events:none}
+.kp i{position:relative;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35)}
+.kp i svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kp span{position:relative;display:block;font-size:11.5px;font-weight:700;opacity:.92;margin-top:10px}
+.kp b{position:relative;display:block;font-size:20px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.k1{background:linear-gradient(135deg,#5b9bff,#2a64e6 50%,#183fa3)}
+.k2{background:linear-gradient(135deg,#4ae3a6,#1fb57b 50%,#0a6b47)}
+.k3{background:linear-gradient(135deg,#ffc463,#f0932a 50%,#b5560a)}
+.k4{background:linear-gradient(135deg,#c09bff,#7b4ef0 50%,#4a22a8)}
+.k5{background:linear-gradient(135deg,#5fe9df,#1bb6ad 50%,#086e69)}
+.k6{background:linear-gradient(135deg,#ff8a96,#ff4d62 50%,#a51a31)}
+
+.donut-wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.donut{position:relative;width:160px;height:160px;flex:none}
+.donut svg{width:100%;height:100%}
+.donut-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut-c small{font-size:10.5px;color:var(--muted);letter-spacing:.6px;text-transform:uppercase;font-weight:700}
+.donut-c b{font-size:17px;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums;margin-top:2px}
+.legend{flex:1;min-width:200px;display:flex;flex-direction:column;gap:9px}
+.lgi{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--hair)}
+.lgi .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.lgi div{flex:1;min-width:0}
+.lgi small{display:block;color:var(--muted);font-size:11px}
+.lgi b{font-size:14px;font-variant-numeric:tabular-nums}
+.lgi em{font-style:normal;font-size:11px;font-weight:800;color:var(--gold2);background:rgba(236,196,106,.12);border:1px solid rgba(236,196,106,.3);border-radius:999px;padding:2px 9px}
+
+.lvl3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lvl{padding:14px;border-radius:16px;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));text-align:center;position:relative;overflow:hidden}
+.lvl:before{content:"";position:absolute;left:0;right:0;top:0;height:3px}
+.lvl1:before{background:linear-gradient(90deg,#5b9bff,#2a64e6)}
+.lvl2:before{background:linear-gradient(90deg,#4ae3a6,#1fb57b)}
+.lvl3:before{background:linear-gradient(90deg,#ffc463,#f0932a)}
+.lvl small{display:block;font-size:10.5px;color:var(--muted);font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+.lvl b{display:block;font-size:18px;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums}
+.lvl span{display:block;font-size:12px;color:var(--gold2);margin-top:4px;font-weight:700;font-variant-numeric:tabular-nums}
+
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--hair);flex-wrap:wrap}
+.lrow:last-of-type{border-bottom:0}
+.lrow small{display:block;color:var(--muted);font-size:11.5px}
+.lrow-r{display:flex;align-items:center;gap:12px}
+.gold-txt{color:var(--gold2);font-weight:800;font-variant-numeric:tabular-nums}
+.tl{position:relative;padding-left:22px;display:flex;flex-direction:column;gap:14px}
+.tl:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--gold2),rgba(236,196,106,.05))}
+.tl-i{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tl-i:before{content:"";position:absolute;left:-20px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--metal);box-shadow:0 0 0 3px #0b1830,0 0 12px rgba(236,196,106,.6)}
+.tl-i b{font-size:13.5px;font-variant-numeric:tabular-nums}
+.tl-i small{display:block;color:var(--muted);font-size:11px}
+
+/* পিন কার্ড (জমা / উত্তোলন তালিকা) */
+.pcard{position:relative;display:flex;align-items:center;gap:16px;padding:18px 20px;margin-bottom:12px;border-radius:20px;background:linear-gradient(180deg,rgba(20,36,70,.7),rgba(9,18,38,.82));border:1px solid var(--line);cursor:pointer;transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .25s;overflow:hidden;box-shadow:var(--shadow)}
+.pcard:before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 3px 3px 0;background:var(--metal);box-shadow:0 0 10px rgba(236,196,106,.5)}
+.pcard:hover{transform:translateY(-2px);border-color:var(--line2);box-shadow:var(--shadow2)}
+.pav{width:48px;height:48px;border-radius:50%;background:var(--metal);color:#2a1c03;display:grid;place-items:center;font-weight:900;font-size:18px;flex:none;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.pmain{flex:1;min-width:0}
+.pmain b{font-size:15px;display:block}
+.pmain small{display:block;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.pmeta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:7px;font-size:11.5px;color:var(--muted)}
+.pright{display:flex;flex-direction:column;align-items:flex-end;gap:7px;text-align:right}
+.amt-big{font-size:19px;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums}
+.mini-acts{display:flex;gap:6px;margin-top:4px}
+.mt{display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:999px;font-size:10.5px;font-weight:800;color:#fff;letter-spacing:.3px;box-shadow:0 4px 10px -4px rgba(0,0,0,.5)}
+.mt-bkash{background:linear-gradient(135deg,#ff4fa0,#d1116f)}
+.mt-nagad{background:linear-gradient(135deg,#ffa34d,#e8570d)}
+.mt-rocket{background:linear-gradient(135deg,#a07cf7,#6236cc)}
+.mt-manual{background:linear-gradient(135deg,#5b9bff,#2a64e6)}
+
+/* রসিদ */
+.receipt-wrap{display:flex;justify-content:center;padding:6px 0 14px}
+.receipt{position:relative;width:100%;max-width:540px;padding:26px 26px 34px;background:linear-gradient(180deg,#faf4e2,#ece2c4);color:#2a1c03;border-radius:12px 12px 0 0;box-shadow:0 30px 60px -22px rgba(0,0,0,.85)}
+.receipt:after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 10px -2px,transparent 8px,#ece2c4 8.5px) 0 0/20px 10px repeat-x}
+.rc-head{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px dashed rgba(42,28,3,.3)}
+.rc-logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#3a2806,#8a6322);color:#fff0bf;display:grid;place-items:center;font-weight:900;font-size:18px}
+.rc-head b{display:block;font-size:15px}
+.rc-head small{font-size:11px;opacity:.7}
+.rc-id{margin-left:auto;font-size:11.5px;font-weight:800;letter-spacing:.5px;opacity:.85;font-variant-numeric:tabular-nums}
+.rc-amt{text-align:center;padding:24px 0 16px}
+.rc-amt small{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;opacity:.7;font-weight:800}
+.rc-amt b{display:block;font-size:40px;font-weight:900;margin-top:4px;font-variant-numeric:tabular-nums}
+.rc-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dotted rgba(42,28,3,.22);font-size:13.5px}
+.rc-row span:first-child{opacity:.72}
+.rc-row b{font-variant-numeric:tabular-nums}
+.stamp{position:absolute;right:22px;top:120px;border:3px solid;padding:6px 16px;border-radius:10px;font-weight:900;letter-spacing:2px;font-size:17px;transform:rotate(-14deg);opacity:0;pointer-events:none}
+.stamp.show{animation:stampIn .55s cubic-bezier(.2,.7,.2,1) forwards}
+.stamp.ok{color:#1f9a68;border-color:#2fbf82}
+.stamp.bad{color:#c0283c;border-color:#e0505f}
+@keyframes stampIn{0%{transform:scale(2.4) rotate(-14deg);opacity:0}60%{transform:scale(.92) rotate(-14deg);opacity:1}100%{transform:scale(1) rotate(-14deg);opacity:1}}
+
+.act-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin-top:6px}
+.hold-btn{position:relative;height:54px;border-radius:16px;border:1px solid rgba(190,255,225,.6);background:linear-gradient(180deg,#5ee6b0,#2fd69a 40%,#0b7d55);color:#fff;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;overflow:hidden;box-shadow:0 16px 30px -12px rgba(47,214,154,.75);touch-action:none;user-select:none;text-shadow:0 1px 1px rgba(0,0,0,.3)}
+.hold-btn .hf{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(255,255,255,.55))}
+.hold-btn .hl{position:relative}
+.hold-btn.done{background:linear-gradient(180deg,#8ff2c9,#2fd69a)}
+
+/* ব্যাংক কার্ড */
+.bcard{position:relative;overflow:hidden;height:210px;max-width:460px;margin:4px auto 16px;border-radius:24px;padding:22px 24px;color:#2a1c03;background:radial-gradient(300px 170px at 100% 0%,rgba(255,255,255,.6),transparent 60%),linear-gradient(135deg,#fff3c4 0%,#e8bb5a 40%,#b07a24 78%,#f5d27c 100%);box-shadow:0 34px 56px -20px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.8);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .18s ease-out}
+.bcard:after{content:"";position:absolute;top:-40%;left:-60%;width:40%;height:180%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 4.5s infinite}
+@keyframes shine{0%{left:-60%}100%{left:130%}}
+.bc-top{display:flex;justify-content:space-between;align-items:center}
+.bc-chip{width:46px;height:34px;border-radius:8px;background:linear-gradient(135deg,#fff8dc,#c99436);box-shadow:inset 0 0 0 1px rgba(122,85,24,.45)}
+.bc-method{font-weight:900;font-size:13px;letter-spacing:1.5px;opacity:.85}
+.bc-num{position:absolute;left:24px;right:24px;top:86px;font-size:23px;font-weight:800;letter-spacing:2.5px;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.bc-foot{position:absolute;left:24px;right:24px;bottom:18px;display:flex;justify-content:space-between;align-items:flex-end}
+.bc-foot small{display:block;font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;opacity:.7;font-weight:800}
+.bc-foot b{font-size:13.5px;font-weight:800}
+.bcard .stamp{top:26px;right:20px}
+.copy-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:460px;margin:0 auto;height:50px;border-radius:15px;border:1px solid rgba(236,196,106,.6);background:linear-gradient(180deg,#fff3c4,#f0c867 38%,#c99436 72%,#e8bb5a);color:#2a1c03;font:inherit;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 12px 26px -8px rgba(236,196,106,.7);transition:all .3s}
+.copy-btn svg{width:18px;height:18px;stroke:#2a1c03;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.copy-btn:hover{transform:translateY(-2px);box-shadow:0 18px 32px -8px rgba(236,196,106,.9)}
+.copy-btn.copied{background:linear-gradient(180deg,#8ff2c9,#2fd69a 40%,#0b7d55);color:#04261a;border-color:#bff5dc;box-shadow:0 12px 26px -8px rgba(47,214,154,.8)}
+.copy-btn.copied svg{stroke:#04261a}
+.split3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.sp{padding:16px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--hair);text-align:center}
+.sp small{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.sp b{display:block;font-size:19px;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums}
+.sp b.neg{color:#ff8f9b}
+.sp b.pos{color:#5fe9b8}
+.glass-note{padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--hair);color:var(--text2);font-size:12.5px;margin-bottom:6px}
+.glass-note b{color:#fff}
 </style>
 </head>
 <body>
@@ -369,7 +576,7 @@ const TITLES = {
 };
 document.querySelectorAll('.menu button').forEach(b => b.onclick = () => go(b.dataset.tab));
 function go(t) {
-  tab = t; selectedPhone = null; editPkgId = null; editGiftCode = null; pkgImage = null;
+  tab = t; selectedPhone = null; depOpen = null; wdOpen = null; editPkgId = null; editGiftCode = null; pkgImage = null;
   document.querySelectorAll('.menu button').forEach(x => x.classList.toggle('on', x.dataset.tab === t));
   $('side').classList.remove('open');
   render();
@@ -465,6 +672,104 @@ function referralCounts(phone) {
   return [l1.length, l2.length, l3.length];
 }
 
+/* ---------- প্রিমিয়াম হেল্পার ---------- */
+let depOpen = null, wdOpen = null;
+const ICN = {
+  wallet:'<svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 10h20"/><circle cx="17" cy="14.5" r="1.2"/></svg>',
+  coins:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>',
+  out:'<svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>',
+  users:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 11a3.5 3.5 0 1 0 0-7"/><path d="M22 21a6 6 0 0 0-4-5.6"/></svg>',
+  repeat:'<svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>',
+  bank:'<svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8"/><path d="M3 21h18"/></svg>',
+  chart:'<svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>',
+  shield:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+  copy:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+  check:'<svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>'
+};
+const initial = s => (String(s || '').trim().charAt(0).toUpperCase()) || '?';
+const fmtDate = t => t ? new Date(t).toLocaleDateString('bn-BD') : '';
+const METHOD_CLS = m => ({ bkash: 'mt-bkash', nagad: 'mt-nagad', rocket: 'mt-rocket' })[String(m || '').toLowerCase()] || 'mt-manual';
+function kpi(cls, icon, label, val, isMoney = true) {
+  const v = Math.round(num(val));
+  const shown = isMoney ? '৳ ' + v.toLocaleString('en-US') : v.toLocaleString('en-US');
+  return `<div class="kp ${cls}"><i>${icon}</i><span>${label}</span><b data-count="${v}" data-pre="${isMoney ? '৳ ' : ''}">${shown}</b></div>`;
+}
+function countUp(root) {
+  (root || document).querySelectorAll('[data-count]').forEach(el => {
+    const to = num(el.dataset.count), pre = el.dataset.pre || '', t0 = performance.now(), dur = 900;
+    const step = t => {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = pre + Math.round(to * e).toLocaleString('en-US');
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+function donutSvg(parts, tot) {
+  const R = 54, C = 2 * Math.PI * R;
+  let off = 0;
+  const segs = tot > 0 ? parts.filter(p => p.v > 0).map(p => {
+    const len = p.v / tot * C;
+    const s = `<circle cx="70" cy="70" r="${R}" fill="none" stroke="${p.c}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${Math.max(len - 4, 0).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 70 70)"/>`;
+    off += len; return s;
+  }).join('') : '';
+  return `<div class="donut"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="${R}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="14"/>${segs}</svg><div class="donut-c"><small>মোট আয়</small><b data-count="${Math.round(tot)}" data-pre="৳ ">৳ ${Math.round(tot).toLocaleString('en-US')}</b></div></div>`;
+}
+function userStats(phone) {
+  const u = users[phone] || {};
+  const deps = Object.values(u.deposits || {}), wds = Object.values(u.withdrawals || {});
+  const okWd = wds.filter(w => w.status === WD.OK);
+  const [r1, r2, r3] = referralCounts(phone);
+  return {
+    bal: num(u.balance),
+    dep: deps.filter(d => d.status === DEP.OK).reduce((s, d) => s + num(d.amount), 0),
+    wd: okWd.reduce((s, w) => s + num(w.amount), 0),
+    wdCount: okWd.length,
+    team: r1 + r2 + r3
+  };
+}
+function attachHold(el, onDone) {
+  if (!el) return;
+  const fill = el.querySelector('.hf'), label = el.querySelector('.hl');
+  const DUR = 900; let raf = null, start = 0;
+  const tick = t => {
+    const p = Math.min(1, (t - start) / DUR);
+    fill.style.width = (p * 100).toFixed(1) + '%';
+    if (p >= 1) { raf = null; el.classList.add('done'); label.textContent = 'অনুমোদন হচ্ছে…'; onDone(); return; }
+    raf = requestAnimationFrame(tick);
+  };
+  const down = () => { if (el.classList.contains('done')) return; start = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); label.textContent = 'ধরে রাখুন…'; };
+  const up = () => { if (el.classList.contains('done')) return; cancelAnimationFrame(raf); raf = null; fill.style.width = '0%'; label.textContent = 'ধরে রাখুন ও অনুমোদন দিন'; };
+  el.addEventListener('pointerdown', down);
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => el.addEventListener(ev, up));
+}
+window.copyText = async (txt, btn) => {
+  const clean = String(txt || '').replace(/\s/g, '');
+  let ok = false;
+  try { await navigator.clipboard.writeText(clean); ok = true; }
+  catch (e) {
+    try {
+      const ta = document.createElement('textarea'); ta.value = clean;
+      ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta);
+      ta.select(); ok = document.execCommand('copy'); ta.remove();
+    } catch (e2) { ok = false; }
+  }
+  if (btn) {
+    const sp = btn.querySelector('span');
+    btn.classList.toggle('copied', ok);
+    sp.textContent = ok ? 'কপি হয়েছে' : 'কপি হয়নি';
+    setTimeout(() => { btn.classList.remove('copied'); sp.textContent = 'অ্যাকাউন্ট নম্বর কপি করুন'; }, 1800);
+  }
+  notice(ok ? 'অ্যাকাউন্ট নম্বর কপি হয়েছে' : 'কপি করা যায়নি, ম্যানুয়ালি কপি করুন');
+};
+window.cardTilt = (e, el) => {
+  const r = el.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  el.style.setProperty('--ry', (x * 14).toFixed(1) + 'deg');
+  el.style.setProperty('--rx', (-y * 10).toFixed(1) + 'deg');
+};
+window.cardReset = el => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); };
+
 /* ---------- ইউজার ---------- */
 function renderUsers() {
   const q = userSearch.trim();
@@ -490,68 +795,94 @@ window.backToUsers = () => { selectedPhone = null; renderUsers(); };
 function renderUserDetail() {
   const phone = selectedPhone, u = users[phone];
   if (!u) { selectedPhone = null; return renderUsers(); }
-  const [r1, r2, r3] = referralCounts(phone);
+  const s = userStats(phone);
   const owned = Object.entries(u.purchasedCounts || {}).filter(([, c]) => num(c) > 0);
   const pkgOptions = Object.entries(packages).map(([id, p]) => `<option value="${esc(id)}">${esc(p.name || id)}</option>`).join('');
   const acc = u.withdrawAccount || {};
-  const logs = Object.values(u.adminLog || {}).sort((a, b) => num(b.createdAt) - num(a.createdAt)).slice(0, 8);
+  const logs = Object.values(u.adminLog || {}).sort((a, b) => num(b.createdAt) - num(a.createdAt));
+  const wdList = Object.values(u.withdrawals || {}).sort((a, b) => num(b.createdAt) - num(a.createdAt)).slice(0, 8);
+  const comms = Object.values(u.commissions || {});
+  const commByLevel = [1, 2, 3].map(l => comms.filter(c => num(c.level) === l).reduce((a, c) => a + num(c.amount), 0));
+  const members = referralCounts(phone);
+  const commTotal = commByLevel.reduce((a, b) => a + b, 0);
+  const adminGiven = logs.filter(l => l.type === 'credit').reduce((a, l) => a + num(l.amount), 0);
+  const planIncome = owned.reduce((a, [pid, c]) => a + num(packages[pid]?.daily) * num(packages[pid]?.duration) * num(c), 0);
+  const invested = owned.reduce((a, [pid, c]) => a + num(packages[pid]?.cost) * num(c), 0);
+  const parts = [
+    { l: 'প্ল্যান ইনকাম', v: planIncome, c: '#5b9bff' },
+    { l: 'টিম কমিশন', v: commTotal, c: '#2fd69a' },
+    { l: 'অ্যাডমিন প্রদত্ত', v: adminGiven, c: '#ffb844' }
+  ];
+  const tot = parts.reduce((a, p) => a + p.v, 0);
+  const name = u.name || 'ইউজার';
   $('content').innerHTML = `
-    <div style="margin-bottom:18px"><button class="btn ghost sm" onclick="backToUsers()">← ইউজার তালিকা</button></div>
-    <div class="hero" style="padding:24px 28px">
-      <small>ইউজার</small>
-      <div class="big" style="font-size:28px;margin:6px 0 14px">${esc(phone)} ${u.isBanned ? '<span class="badge b-bad">ব্যান</span>' : ''}</div>
-      <div class="subs">
-        <div><small>ব্যালেন্স</small><b>${money(u.balance)}</b></div>
-        <div><small>রেফার কোড</small><b>${esc(u.referralCode || '—')}</b></div>
-        <div><small>রেফারার কোড</small><b>${esc(u.invitedByCode || '—')}</b></div>
+    <div class="topbar"><button class="btn ghost sm" onclick="backToUsers()">← ইউজার তালিকা</button>${u.isBanned ? '<span class="badge b-bad">ব্যান</span>' : ''}</div>
+    <div class="profile">
+      <div class="p-av">${esc(initial(name))}</div>
+      <div class="p-info">
+        <small>ইউজার প্রোফাইল</small>
+        <h2>${esc(name)}</h2>
+        <div class="p-phone">${esc(phone)}</div>
+        <div class="p-tags"><span class="tag gold">রেফার ${esc(u.referralCode || '—')}</span><span class="tag">রেফারার ${esc(u.invitedByCode || '—')}</span><span class="tag">যোগ ${fmtDate(u.createdAt) || '—'}</span></div>
       </div>
+      <div class="p-bal"><small>বর্তমান ব্যালেন্স</small><b data-count="${Math.round(s.bal)}" data-pre="৳ ">৳ ${Math.round(s.bal).toLocaleString('en-US')}</b></div>
     </div>
-    <div class="grid-stats">
-      <div class="stat"><span>১ম জেনারেশন</span><b>${r1}</b></div>
-      <div class="stat"><span>২য় জেনারেশন</span><b>${r2}</b></div>
-      <div class="stat"><span>৩য় জেনারেশন</span><b>${r3}</b></div>
+    <div class="kpi">
+      ${kpi('k1', ICN.wallet, 'মোট রিচার্জ', s.dep)}
+      ${kpi('k2', ICN.coins, 'মোট বিনিয়োগ', invested)}
+      ${kpi('k3', ICN.out, 'মোট উত্তোলন', s.wd)}
+      ${kpi('k4', ICN.users, 'মোট টিম', s.team, false)}
+      ${kpi('k5', ICN.repeat, 'উত্তোলন সংখ্যা', s.wdCount, false)}
+      ${kpi('k6', ICN.bank, 'মোট আয়', tot)}
     </div>
     <div class="grid2">
+      <div class="card"><h3>আয়ের উৎস</h3>
+        <div class="donut-wrap">${donutSvg(parts, tot)}
+          <div class="legend">${parts.map(p => `<div class="lgi"><span class="dot" style="background:${p.c};box-shadow:0 0 10px ${p.c}"></span><div><small>${p.l}</small><b>${money(p.v)}</b></div><em>${tot ? Math.round(p.v / tot * 100) : 0}%</em></div>`).join('')}</div>
+        </div>
+      </div>
+      <div class="card"><h3>টিম ও কমিশন</h3>
+        <div class="lvl3">${[0, 1, 2].map(i => `<div class="lvl lvl${i + 1}"><small>লেভেল ${i + 1}</small><b>${members[i]} জন</b><span>${money(commByLevel[i])}</span></div>`).join('')}</div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>বিনিয়োগ ও প্যাকেজ</h3>
+        ${owned.length ? owned.map(([pid, c]) => `<div class="lrow"><div><b>${esc(packages[pid]?.name || pid)}</b><small>${money(num(packages[pid]?.cost))} × ${num(c)}</small></div>
+          <div class="lrow-r"><span class="gold-txt">${money(num(packages[pid]?.cost) * num(c))}</span><button class="btn bad sm" onclick="removePackage('${esc(phone)}','${esc(pid)}')">নিয়ে নিন</button></div></div>`).join('') : `<p class="muted">কোনো প্যাকেজ নেই</p>`}
+        <div class="line"><div><label>প্যাকেজ দিন</label><select id="pkgSel">${pkgOptions || '<option value="">কোনো প্যাকেজ নেই</option>'}</select></div>
+          <button class="btn ok" onclick="grantPackage('${esc(phone)}')">দিন</button></div>
+      </div>
       <div class="card"><h3>ব্যালেন্স</h3>
         <label>পরিমাণ (৳)</label><input id="amtIn" type="number" min="1" step="1" placeholder="যেমন 500">
-        <div class="actions">
-          <button class="btn ok" onclick="creditUser('${esc(phone)}')">টাকা দিন</button>
-          <button class="btn bad" onclick="debitUser('${esc(phone)}')">টাকা নিন</button>
-        </div>
+        <div class="actions"><button class="btn ok" onclick="creditUser('${esc(phone)}')">টাকা দিন</button><button class="btn bad" onclick="debitUser('${esc(phone)}')">টাকা নিন</button></div>
       </div>
-      <div class="card"><h3>প্যাকেজ</h3>
-        ${owned.length ? owned.map(([pid, c]) => `<div class="listRow"><span>${esc(packages[pid]?.name || pid)} × ${num(c)}</span>
-          <button class="btn bad sm" onclick="removePackage('${esc(phone)}','${esc(pid)}')">নিয়ে নিন</button></div>`).join('')
-          : `<p class="muted">কোনো প্যাকেজ নেই</p>`}
-        <div class="line">
-          <div><label>প্যাকেজ দিন</label><select id="pkgSel">${pkgOptions || '<option value="">কোনো প্যাকেজ নেই</option>'}</select></div>
-          <button class="btn ok" onclick="grantPackage('${esc(phone)}')">দিন</button>
-        </div>
-      </div>
-    </div>
-    <div class="card"><h3>পেমেন্ট অ্যাকাউন্ট</h3>
-      <div class="grid3">
-        <div><label>মাধ্যম</label><select id="accMethod">
-          ${['bkash','nagad','rocket'].map(m => `<option value="${m}" ${acc.method === m ? 'selected' : ''}>${m}</option>`).join('')}
-        </select></div>
-        <div><label>নাম</label><input id="accName" value="${esc(acc.name || '')}"></div>
-        <div><label>নম্বর</label><input id="accNumber" value="${esc(acc.number || '')}"></div>
-      </div>
-      <div class="actions"><button class="btn" onclick="saveAccount('${esc(phone)}')">সেভ করুন</button></div>
     </div>
     <div class="grid2">
+      <div class="card"><h3>পেমেন্ট অ্যাকাউন্ট</h3>
+        <div class="grid3" style="grid-template-columns:1fr 1fr 1.4fr">
+          <div><label>মাধ্যম</label><select id="accMethod">${['bkash', 'nagad', 'rocket'].map(m => `<option value="${m}" ${acc.method === m ? 'selected' : ''}>${m}</option>`).join('')}</select></div>
+          <div><label>নাম</label><input id="accName" value="${esc(acc.name || '')}"></div>
+          <div><label>নম্বর</label><input id="accNumber" value="${esc(acc.number || '')}"></div>
+        </div>
+        <div class="actions"><button class="btn" onclick="saveAccount('${esc(phone)}')">সেভ করুন</button></div>
+      </div>
       <div class="card"><h3>অ্যাকাউন্ট নিয়ন্ত্রণ</h3>
-        <div class="actions" style="margin-top:0">
-          ${u.isBanned
-            ? `<button class="btn ok" onclick="toggleBan('${esc(phone)}', false)">আনব্যান করুন</button>`
-            : `<button class="btn bad" onclick="toggleBan('${esc(phone)}', true)">ব্যান করুন</button>`}
+        <div class="actions" style="margin-top:0;border-top:0;padding-top:0">
+          ${u.isBanned ? `<button class="btn ok" onclick="toggleBan('${esc(phone)}', false)">আনব্যান করুন</button>` : `<button class="btn bad" onclick="toggleBan('${esc(phone)}', true)">ব্যান করুন</button>`}
         </div>
       </div>
-      <div class="card"><h3>সাম্প্রতিক অ্যাডমিন কার্যক্রম</h3>
-        ${logs.length ? logs.map(l => `<div class="listRow"><span>${l.type === 'credit' ? 'টাকা যোগ' : 'টাকা বিয়োগ'} · ${money(l.amount)}</span><span class="muted">${fmt(l.createdAt)}</span></div>`).join('') : `<p class="muted">কোনো কার্যক্রম নেই</p>`}
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>উত্তোলনের ইতিহাস</h3>
+        ${wdList.length ? `<div class="tl">${wdList.map(w => `<div class="tl-i"><div><b>${money(w.amount)}</b><small>${esc(w.method || '')} · ${fmt(w.createdAt)}</small></div>${badge(w.status)}</div>`).join('')}</div>` : `<p class="muted">কোনো উত্তোলন নেই</p>`}
+      </div>
+      <div class="card"><h3>অ্যাডমিন কার্যক্রম</h3>
+        ${logs.length ? `<div class="tl">${logs.slice(0, 8).map(l => `<div class="tl-i"><div><b>${l.type === 'credit' ? 'টাকা যোগ' : 'টাকা বিয়োগ'} · ${money(l.amount)}</b><small>${fmt(l.createdAt)}</small></div><span class="badge ${l.type === 'credit' ? 'b-ok' : 'b-bad'}">${l.type === 'credit' ? 'যোগ' : 'বিয়োগ'}</span></div>`).join('')}</div>` : `<p class="muted">কোনো কার্যক্রম নেই</p>`}
       </div>
     </div>`;
+  countUp($('content'));
 }
+
 function readAmount() {
   const v = Math.floor(num($('amtIn').value));
   if (v <= 0) { notice('সঠিক পরিমাণ লিখুন'); return 0; }
@@ -603,6 +934,8 @@ window.setWdFilter = k => { wdFilter = k; renderWithdrawals(); };
 
 /* ---------- ডিপোজিট ---------- */
 function renderDeposits() {
+  if (depOpen && deposits[depOpen]) return renderDepositDetail(depOpen);
+  depOpen = null;
   const map = { pending: DEP.PENDING, reject: DEP.BAD, success: DEP.OK };
   const list = Object.entries(deposits)
     .filter(([, d]) => d.status === map[depFilter])
@@ -616,15 +949,50 @@ function renderDeposits() {
       </div></div>
     ${filterBar(depFilter, 'setDepFilter')}
     ${list.length ? list.map(([id, d]) => `
-      <div class="item"><div>
-        <b>${esc(d.userName || '')}</b> <span class="muted">${esc(d.userPhone)}</span><br>
-        <span class="muted">${esc(d.method)} · ${fmt(d.createdAt)} · TRX: ${esc(d.trxId || '—')}</span></div>
-        <div style="text-align:right"><b style="font-size:18px;color:var(--ink2)">${money(d.amount)}</b><br>${badge(d.status)}
-        ${d.status === DEP.PENDING ? `<div class="actions" style="justify-content:flex-end">
-          <button class="btn ok sm" onclick="approveDeposit('${esc(id)}')">অনুমোদন</button>
-          <button class="btn bad sm" onclick="rejectDeposit('${esc(id)}')">রিজেক্ট</button></div>` : ''}</div>
+      <div class="pcard" onclick="openDep('${esc(id)}')">
+        <div class="pav">${esc(initial(d.userName || d.userPhone))}</div>
+        <div class="pmain"><b>${esc(d.userName || '—')}</b><small>${esc(d.userPhone)}</small>
+          <div class="pmeta"><span class="mt ${METHOD_CLS(d.method)}">${esc(d.method || '—')}</span><span>TRX ${esc(d.trxId || '—')}</span><span>${fmt(d.createdAt)}</span></div></div>
+        <div class="pright"><span class="amt-big">${money(d.amount)}</span>${badge(d.status)}
+          ${d.status === DEP.PENDING ? `<div class="mini-acts"><button class="btn ok sm" onclick="event.stopPropagation();approveDeposit('${esc(id)}')">অনুমোদন</button><button class="btn bad sm" onclick="event.stopPropagation();rejectDeposit('${esc(id)}')">রিজেক্ট</button></div>` : ''}
+        </div>
       </div>`).join('') : `<div class="empty">এই তালিকায় কিছু নেই</div>`}`;
+  countUp($('content'));
 }
+window.openDep = id => { depOpen = id; renderDepositDetail(id); };
+window.closeDep = () => { depOpen = null; render(); };
+function renderDepositDetail(id) {
+  const d = deposits[id];
+  const s = userStats(d.userPhone);
+  const pending = d.status === DEP.PENDING;
+  const stampCls = d.status === DEP.OK ? 'show ok' : d.status === DEP.BAD ? 'show bad' : '';
+  const stampTxt = d.status === DEP.OK ? 'অনুমোদিত' : d.status === DEP.BAD ? 'রিজেক্ট' : '';
+  $('content').innerHTML = `
+    <div class="topbar"><button class="btn ghost sm" onclick="closeDep()">← জমার তালিকা</button></div>
+    <div class="receipt-wrap">
+      <div class="receipt">
+        <div class="rc-head"><span class="rc-logo">E</span><div><b>জমার রসিদ</b><small>${fmt(d.createdAt)}</small></div><span class="rc-id">${esc(d.trxId || '—')}</span></div>
+        <div class="rc-amt"><small>জমার পরিমাণ</small><b data-count="${Math.round(num(d.amount))}" data-pre="৳ ">৳ ${Math.round(num(d.amount)).toLocaleString('en-US')}</b></div>
+        <div class="rc-row"><span>ব্যবহারকারী</span><b>${esc(d.userName || '—')}</b></div>
+        <div class="rc-row"><span>ফোন</span><b>${esc(d.userPhone)}</b></div>
+        <div class="rc-row"><span>পদ্ধতি</span><span class="mt ${METHOD_CLS(d.method)}">${esc(d.method || '—')}</span></div>
+        <div class="rc-row"><span>ট্রান্সেকশন আইডি</span><b>${esc(d.trxId || '—')}</b></div>
+        <div class="rc-row"><span>স্ট্যাটাস</span>${badge(d.status)}</div>
+        <div class="stamp ${stampCls}">${stampTxt}</div>
+      </div>
+    </div>
+    <div class="kpi">
+      ${kpi('k1', ICN.wallet, 'ব্যবহারকারীর ব্যালেন্স', s.bal)}
+      ${kpi('k2', ICN.coins, 'মোট জমা (সফল)', s.dep)}
+      ${kpi('k4', ICN.users, 'মোট টিম', s.team, false)}
+    </div>
+    ${pending ? `<div class="act-grid">
+      <button class="hold-btn" id="holdDep"><span class="hf"></span><span class="hl">ধরে রাখুন ও অনুমোদন দিন</span></button>
+      <button class="btn bad" onclick="rejectDeposit('${esc(id)}');closeDep()">রিজেক্ট করুন</button></div>` : ''}`;
+  countUp($('content'));
+  if (pending) attachHold($('holdDep'), () => { approveDeposit(id); depOpen = null; setTimeout(render, 300); });
+}
+
 window.manualDeposit = async () => {
   const phone = $('mPhone').value.trim(), amount = Math.floor(num($('mAmt').value));
   if (!users[phone]) return notice('এই নম্বরের ইউজার পাওয়া যায়নি');
@@ -676,517 +1044,53 @@ window.rejectDeposit = async id => {
 
 /* ---------- উত্তোলন ---------- */
 function renderWithdrawals() {
+  if (wdOpen && withdrawals[wdOpen]) return renderWithdrawalDetail(wdOpen);
+  wdOpen = null;
   const map = { pending: WD.PENDING, reject: WD.BAD, success: WD.OK };
   const list = Object.entries(withdrawals)
     .filter(([, w]) => w.status === map[wdFilter])
     .sort((a, b) => num(b[1].createdAt) - num(a[1].createdAt));
   $('content').innerHTML = filterBar(wdFilter, 'setWdFilter') + (list.length ? list.map(([id, w]) => `
-    <div class="item"><div>
-        <b>${esc(w.userName || '')}</b> <span class="muted">${esc(w.userPhone)}</span><br>
-        <span class="muted">${esc(w.method)} · ${esc(w.accountNumber)} · ${fmt(w.createdAt)}</span><br>
-        <span class="muted">চার্জ: ${money(w.fee)} · পাবেন: ${money(w.netAmount)}</span></div>
-      <div style="text-align:right"><b style="font-size:18px;color:var(--ink2)">${money(w.amount)}</b><br>${badge(w.status)}
-        ${w.status === WD.PENDING ? `<div class="actions" style="justify-content:flex-end">
-        <button class="btn ok sm" onclick="approveWithdraw('${esc(id)}')">পেমেন্ট সম্পন্ন</button>
-        <button class="btn bad sm" onclick="rejectWithdraw('${esc(id)}')">রিজেক্ট (ফেরত)</button></div>` : ''}</div>
+    <div class="pcard" onclick="openWd('${esc(id)}')">
+      <div class="pav">${esc(initial(w.userName || w.userPhone))}</div>
+      <div class="pmain"><b>${esc(w.userName || '—')}</b><small>${esc(w.userPhone)}</small>
+        <div class="pmeta"><span class="mt ${METHOD_CLS(w.method)}">${esc(w.method || '—')}</span><span>${esc(w.accountNumber || '—')}</span><span>${fmt(w.createdAt)}</span></div></div>
+      <div class="pright"><span class="amt-big">${money(w.amount)}</span>${badge(w.status)}
+        ${w.status === WD.PENDING ? `<div class="mini-acts"><button class="btn ok sm" onclick="event.stopPropagation();approveWithdraw('${esc(id)}')">সম্পন্ন</button><button class="btn bad sm" onclick="event.stopPropagation();rejectWithdraw('${esc(id)}')">রিজেক্ট</button></div>` : ''}
+      </div>
     </div>`).join('') : `<div class="empty">এই তালিকায় কিছু নেই</div>`);
+  countUp($('content'));
 }
-window.approveWithdraw = async id => {
+window.openWd = id => { wdOpen = id; renderWithdrawalDetail(id); };
+window.closeWd = () => { wdOpen = null; render(); };
+function renderWithdrawalDetail(id) {
   const w = withdrawals[id];
-  if (!w || w.status !== WD.PENDING) return;
-  const claim = await runTransaction(ref(db, `withdrawal_requests/${id}/status`), cur => cur === WD.PENDING ? WD.OK : undefined);
-  if (!claim.committed) return;
-  await update(ref(db), { [`users/${w.userPhone}/withdrawals/${id}/status`]: WD.OK });
-  notice('উত্তোলন সফল হয়েছে');
-};
-window.rejectWithdraw = async id => {
-  const w = withdrawals[id];
-  if (!w || w.status !== WD.PENDING) return;
-  const claim = await runTransaction(ref(db, `withdrawal_requests/${id}/status`), cur => cur === WD.PENDING ? WD.BAD : undefined);
-  if (!claim.committed) return;
-  await runTransaction(ref(db, `users/${w.userPhone}/balance`), cur => num(cur) + num(w.amount));
-  await update(ref(db), { [`users/${w.userPhone}/withdrawals/${id}/status`]: WD.BAD });
-  notice('উত্তোলন রিজেক্ট হয়েছে, টাকা ফেরত দেওয়া হয়েছে');
-};
-
-/* ---------- ডিপোজিট অ্যামাউন্ট ---------- */
-function currentQuick() { return quickDraft ?? [...cfg.depQuick]; }
-function renderAmounts() {
-  const sel = currentQuick();
-  const all = [...new Set([...QUICK_SUGGEST, ...sel])].sort((a, b) => a - b);
+  const s = userStats(w.userPhone);
+  const pending = w.status === WD.PENDING;
+  const acc = String(w.accountNumber || '');
+  const stampCls = w.status === WD.OK ? 'show ok' : w.status === WD.BAD ? 'show bad' : '';
+  const stampTxt = w.status === WD.OK ? 'পরিশোধিত' : w.status === WD.BAD ? 'রিজেক্ট' : '';
   $('content').innerHTML = `
-    <div class="card"><h3>দ্রুত বাছাইয়ের পরিমাণ</h3>
-      <p class="tabs-note">যে পরিমাণগুলো সিলেক্ট করবেন, ইউজারের রিচার্জ পেজে ঠিক সেগুলোই বাটন হয়ে দেখাবে।</p>
-      <div class="chipWrap">
-        ${all.map(a => `<span class="chip ${sel.includes(a) ? 'on' : ''}" onclick="toggleQuick(${a})">৳ ${a.toLocaleString('en-US')}</span>`).join('')}
-      </div>
-      <div class="line">
-        <div><label>নতুন পরিমাণ যোগ করুন (৳)</label><input id="qNew" type="number" min="1" step="1" placeholder="যেমন 3000"></div>
-        <button class="btn ghost" onclick="addQuick()">যোগ করুন</button>
-      </div>
-      <div class="actions"><button class="btn" onclick="saveQuick()">সেভ করুন</button>
-        <button class="btn ghost" onclick="resetQuick()">ডিফল্টে ফিরুন</button></div>
+    <div class="topbar"><button class="btn ghost sm" onclick="closeWd()">← উত্তোলনের তালিকা</button>${badge(w.status)}</div>
+    <div class="bcard" onmousemove="cardTilt(event,this)" onmouseleave="cardReset(this)">
+      <div class="bc-top"><span class="bc-chip"></span><span class="bc-method">${esc((w.method || '').toUpperCase())}</span></div>
+      <div class="bc-num">${esc(acc)}</div>
+      <div class="bc-foot"><div><small>অ্যাকাউন্ট ধারক</small><b>${esc(w.userName || '—')}</b></div><div><small>তারিখ</small><b>${fmtDate(w.createdAt)}</b></div></div>
+      <div class="stamp ${stampCls}">${stampTxt}</div>
     </div>
-    <div class="card"><h3>সর্বনিম্ন ডিপোজিট</h3>
-      <div class="line" style="margin-top:0">
-        <div><label>সর্বনিম্ন (৳)</label><input id="dMin" type="number" min="0" step="1" value="${cfg.depMin}"></div>
-        <button class="btn" onclick="saveDepMin()">সেভ করুন</button>
-      </div>
-    </div>`;
-}
-window.toggleQuick = a => {
-  const cur = currentQuick();
-  quickDraft = cur.includes(a) ? cur.filter(x => x !== a) : [...cur, a].sort((x, y) => x - y);
-  renderAmounts();
-};
-window.addQuick = () => {
-  const v = Math.floor(num($('qNew').value));
-  if (v <= 0) return notice('সঠিক পরিমাণ লিখুন');
-  const cur = currentQuick();
-  if (!cur.includes(v)) quickDraft = [...cur, v].sort((x, y) => x - y);
-  renderAmounts();
-};
-window.saveQuick = async () => {
-  const list = currentQuick().filter(x => x > 0);
-  if (!list.length) return notice('অন্তত একটি পরিমাণ সিলেক্ট করুন');
-  await update(ref(db, 'site_settings'), { deposit_quick_amounts: list });
-  quickDraft = null;
-  notice('দ্রুত বাছাইয়ের পরিমাণ সেভ হয়েছে');
-};
-window.resetQuick = async () => {
-  await update(ref(db, 'site_settings'), { deposit_quick_amounts: QUICK_SUGGEST });
-  quickDraft = null;
-  notice('ডিফল্ট পরিমাণে ফেরানো হয়েছে');
-};
-window.saveDepMin = async () => {
-  await update(ref(db, 'site_settings'), { deposit_min_amount: Math.max(0, Math.floor(num($('dMin').value))) });
-  notice('সর্বনিম্ন ডিপোজিট সেভ হয়েছে');
-};
-
-/* ---------- প্যাকেজ ---------- */
-function renderPackages() {
-  const f = editPkgId ? (packages[editPkgId] || {}) : {};
-  const img = pkgImage !== null ? pkgImage : (f.image || '');
-  const list = Object.entries(packages).sort((a, b) => num(a[1].cost) - num(b[1].cost));
-  const statusLabel = { active: 'সক্রিয়', soon: 'শীঘ্রই', hidden: 'লুকানো' };
-  $('content').innerHTML = `
-    <div class="card"><h3>${editPkgId ? 'প্যাকেজ এডিট' : 'নতুন প্যাকেজ'}</h3>
-      <div class="upl">
-        <div class="thumb">${img ? `<img src="${img}" alt="">` : '<span class="muted">ছবি নেই</span>'}</div>
-        <div><label>প্যাকেজের ছবি</label><input type="file" accept="image/*" id="pImg" onchange="pickImage(this)"></div>
-        ${img ? '<button class="btn ghost sm" onclick="clearImage()">ছবি সরান</button>' : ''}
-      </div>
-      <div class="grid3">
-        <div><label>নাম</label><input id="pName" value="${esc(f.name || '')}"></div>
-        <div><label>দাম (৳)</label><input id="pCost" type="number" min="1" value="${f.cost ?? ''}"></div>
-        <div><label>দৈনিক আয় (৳)</label><input id="pDaily" type="number" min="0" value="${f.daily ?? ''}"></div>
-        <div><label>মেয়াদ (দিন)</label><input id="pDur" type="number" min="1" value="${f.duration ?? ''}"></div>
-        <div><label>কেনার সীমা (বার)</label><input id="pLimit" type="number" min="1" value="${f.limit ?? 1}"></div>
-        <div><label>স্ট্যাটাস</label><select id="pStatus">
-          <option value="active" ${!f.status || f.status === 'active' ? 'selected' : ''}>সক্রিয়</option>
-          <option value="soon" ${f.status === 'soon' ? 'selected' : ''}>শীঘ্রই</option>
-          <option value="hidden" ${f.status === 'hidden' ? 'selected' : ''}>লুকানো</option>
-        </select></div>
-      </div>
-      <div class="actions">
-        <button class="btn" onclick="savePackage()">সেভ করুন</button>
-        ${editPkgId ? '<button class="btn ghost sm" onclick="cancelEditPkg()">বাতিল</button>' : ''}
-      </div>
+    <button class="copy-btn" onclick="copyText('${esc(acc)}', this)">${ICN.copy}<span>অ্যাকাউন্ট নম্বর কপি করুন</span></button>
+    <div class="split3">
+      <div class="sp"><small>চাওয়া</small><b data-count="${Math.round(num(w.amount))}" data-pre="৳ ">৳ ${Math.round(num(w.amount)).toLocaleString('en-US')}</b></div>
+      <div class="sp"><small>চার্জ</small><b class="neg">${money(w.fee)}</b></div>
+      <div class="sp"><small>পাবেন</small><b class="pos" data-count="${Math.round(num(w.netAmount))}" data-pre="৳ ">৳ ${Math.round(num(w.netAmount)).toLocaleString('en-US')}</b></div>
     </div>
-    ${list.length ? list.map(([id, p]) => `
-      <div class="item"><div class="row" style="justify-content:flex-start;gap:16px">
-        <div class="thumb">${p.image ? `<img src="${p.image}" alt="">` : '<span class="muted">—</span>'}</div>
-        <div><b style="font-size:15px">${esc(p.name)}</b> <span class="badge">${esc(statusLabel[p.status] || 'সক্রিয়')}</span><br>
-          <span class="muted">বিনিয়োগ ${money(p.cost)} · দৈনিক ${money(p.daily)} · ${num(p.duration)} দিন · সীমা ${num(p.limit)} বার</span></div></div>
-        <div class="actions" style="margin:0">
-          <button class="btn ghost sm" onclick="editPackage('${esc(id)}')">এডিট</button>
-          <button class="btn bad sm" onclick="deletePackage('${esc(id)}')">মুছুন</button>
-        </div>
-      </div>`).join('') : `<div class="empty">এখনও কোনো প্যাকেজ নেই। উপরের ফর্ম দিয়ে প্যাকেজ যোগ করুন।</div>`}`;
-}
-window.pickImage = input => {
-  const file = input.files && input.files[0];
-  if (!file) return;
-  if (!file.type.startsWith('image/')) return notice('শুধু ছবি ফাইল দিন');
-  const reader = new FileReader();
-  reader.onload = () => {
-    const im = new Image();
-    im.onload = () => {
-      const max = 480, scale = Math.min(1, max / Math.max(im.width, im.height));
-      const c = document.createElement('canvas');
-      c.width = Math.round(im.width * scale); c.height = Math.round(im.height * scale);
-      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-      pkgImage = c.toDataURL('image/jpeg', 0.84);
-      renderPackages();
-    };
-    im.src = reader.result;
-  };
-  reader.readAsDataURL(file);
-};
-window.clearImage = () => { pkgImage = ''; renderPackages(); };
-window.savePackage = async () => {
-  const name = $('pName').value.trim();
-  const cost = Math.floor(num($('pCost').value));
-  const daily = Math.floor(num($('pDaily').value));
-  const duration = Math.floor(num($('pDur').value));
-  const limit = Math.max(1, Math.floor(num($('pLimit').value)));
-  const status = $('pStatus').value;
-  if (!name) return notice('প্যাকেজের নাম লিখুন');
-  if (cost <= 0) return notice('সঠিক দাম লিখুন');
-  if (duration <= 0) return notice('মেয়াদ কমপক্ষে ১ দিন হতে হবে');
-  const id = editPkgId || 'pk' + Date.now().toString(36);
-  const image = pkgImage !== null ? pkgImage : ((packages[id] || {}).image || '');
-  const data = { id, name, cost, daily, duration, limit, status };
-  if (image) data.image = image;
-  await update(ref(db), { [`packages/${id}`]: data });
-  editPkgId = null; pkgImage = null;
-  notice('প্যাকেজ সেভ হয়েছে');
-};
-window.editPackage = id => { editPkgId = id; pkgImage = null; renderPackages(); window.scrollTo(0, 0); };
-window.cancelEditPkg = () => { editPkgId = null; pkgImage = null; renderPackages(); };
-window.deletePackage = async id => {
-  if (!confirm('এই প্যাকেজটি মুছে ফেলা হবে?')) return;
-  await update(ref(db), { [`packages/${id}`]: null });
-  notice('প্যাকেজ মুছে ফেলা হয়েছে');
-};
-
-/* ---------- গিফট কোড ---------- */
-function randomCode() {
-  const L = 'ABCDEFGHJKLMNPQRSTUVWXYZ', D = '23456789';
-  let c = ''; for (let i = 0; i < 4; i++) c += L[Math.floor(Math.random()*L.length)];
-  for (let i = 0; i < 4; i++) c += D[Math.floor(Math.random()*D.length)];
-  return c;
-}
-function renderGifts() {
-  const f = editGiftCode ? (gifts[editGiftCode] || {}) : {};
-  const list = Object.entries(gifts).sort((a, b) => num(b[1].createdAt) - num(a[1].createdAt));
-  $('content').innerHTML = `
-    <div class="card"><h3>${editGiftCode ? 'গিফট কোড এডিট' : 'নতুন গিফট কোড'}</h3>
-      <div class="grid3">
-        <div><label>কোড</label>
-          <div style="display:flex;gap:8px"><input id="gCode" value="${esc(editGiftCode || '')}" ${editGiftCode ? 'readonly' : ''} style="text-transform:uppercase">
-          ${editGiftCode ? '' : '<button class="btn ghost sm" onclick="genGiftCode()">তৈরি</button>'}</div></div>
-        <div><label>সর্বনিম্ন বোনাস (৳)</label><input id="gMin" type="number" min="0" value="${f.min_amount ?? f.amount ?? ''}"></div>
-        <div><label>সর্বোচ্চ বোনাস (৳)</label><input id="gMax" type="number" min="0" value="${f.max_amount ?? f.amount ?? ''}"></div>
-        <div><label>মোট ব্যবহার সীমা (০ = সীমাহীন)</label><input id="gLimit" type="number" min="0" value="${f.max_claims ?? 0}"></div>
-        <div><label>স্ট্যাটাস</label><select id="gStatus">
-          <option value="active" ${f.status !== 'inactive' ? 'selected' : ''}>সক্রিয়</option>
-          <option value="inactive" ${f.status === 'inactive' ? 'selected' : ''}>নিষ্ক্রিয়</option>
-        </select></div>
-      </div>
-      <div class="actions">
-        <button class="btn" onclick="saveGift()">সেভ করুন</button>
-        ${editGiftCode ? '<button class="btn ghost sm" onclick="cancelEditGift()">বাতিল</button>' : ''}
-      </div>
+    <div class="kpi">
+      ${kpi('k1', ICN.wallet, 'ব্যালেন্স', s.bal)}
+      ${kpi('k2', ICN.coins, 'মোট জমা', s.dep)}
+      ${kpi('k3', ICN.out, 'মোট উত্তোলন', s.wd)}
+      ${kpi('k5', ICN.repeat, 'উত্তোলন সংখ্যা', s.wdCount, false)}
     </div>
-    ${list.length ? list.map(([code, g]) => `
-      <div class="item"><div>
-          <b style="font-size:16px;letter-spacing:1.5px">${esc(code)}</b> ${g.status === 'inactive' ? '<span class="badge b-bad">নিষ্ক্রিয়</span>' : '<span class="badge b-ok">সক্রিয়</span>'}<br>
-          <span class="muted">বোনাস ${money(g.min_amount ?? g.amount)} – ${money(g.max_amount ?? g.amount)} · ব্যবহৃত ${num(g.claimed_count)} / ${num(g.max_claims) || '∞'}</span></div>
-        <div class="actions" style="margin:0">
-          <button class="btn ghost sm" onclick="editGift('${esc(code)}')">এডিট</button>
-          <button class="btn bad sm" onclick="deleteGift('${esc(code)}')">মুছুন</button>
-        </div>
-      </div>`).join('') : `<div class="empty">এখনও কোনো গিফট কোড নেই।</div>`}`;
-}
-window.genGiftCode = () => { $('gCode').value = randomCode(); };
-window.saveGift = async () => {
-  const code = $('gCode').value.trim().toUpperCase();
-  const min = Math.floor(num($('gMin').value));
-  const max = Math.max(min, Math.floor(num($('gMax').value)));
-  const limit = Math.max(0, Math.floor(num($('gLimit').value)));
-  const status = $('gStatus').value;
-  if (!/^[A-Z0-9]{4,20}$/.test(code)) return notice('কোড ৪–২০ অক্ষর (ইংরেজি বড় হাতের অক্ষর ও সংখ্যা) হতে হবে');
-  if (min <= 0) return notice('সঠিক বোনাস অঙ্ক লিখুন');
-  if (!editGiftCode && gifts[code]) return notice('এই কোডটি আগে থেকেই আছে');
-  const data = { min_amount: min, max_amount: max, amount: min, max_claims: limit, status };
-  if (!editGiftCode) { data.claimed_count = 0; data.createdAt = Date.now(); }
-  await update(ref(db), Object.fromEntries(Object.entries(data).map(([k, v]) => [`bonus_codes/${code}/${k}`, v])));
-  editGiftCode = null;
-  notice('গিফট কোড সেভ হয়েছে');
-};
-window.editGift = code => { editGiftCode = code; renderGifts(); window.scrollTo(0, 0); };
-window.cancelEditGift = () => { editGiftCode = null; renderGifts(); };
-window.deleteGift = async code => {
-  if (!confirm('এই গিফট কোডটি মুছে ফেলা হবে?')) return;
-  await update(ref(db), { [`bonus_codes/${code}`]: null });
-  notice('গিফট কোড মুছে ফেলা হয়েছে');
-};
-
-/* ---------- সাইটের লেখা ---------- */
-function renderTexts() {
-  const q = textSearch.trim().toLowerCase();
-  const match = t => !q || t.toLowerCase().includes(q);
-  const rows = TEXT_ITEMS.filter(it => match(it.sel + ' ' + it.bn + ' ' + it.en));
-  const idRows = ID_ITEMS.filter(it => match(it.id + ' ' + it.text));
-  $('content').innerHTML = `
-    <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="tSearch" placeholder="লেখা বা আইডি দিয়ে খুঁজুন" value="${esc(textSearch)}"></div>
-
-    <div class="card"><h3>নোটিশ পপআপ (হোম স্ক্রিন ও টেলিগ্রাম জয়েন)</h3>
-      <p class="tabs-note">রেজিস্ট্রেশনের পর যে হোম পপআপ আসে, তার শিরোনাম, লেখা ও টেলিগ্রাম লিংক।</p>
-      <div class="tx-row">
-        <div><label>শিরোনাম</label><input id="nTitle" value="${esc(notice_.title)}" placeholder="নোটিশ"></div>
-        <div><label>টেলিগ্রাম চ্যানেল লিংক</label><input id="nTg" value="${esc(notice_.tg)}" placeholder="https://t.me/..."></div>
-      </div>
-      <label>লেখা</label><textarea id="nText" rows="3">${esc(notice_.text)}</textarea>
-      <div class="actions"><button class="btn" onclick="saveNotice()">সেভ করুন</button></div>
-    </div>
-
-    <div class="card"><h3>রিচার্জ, উত্তোলন, প্ল্যান ও অন্যান্য লেখা (বাংলা ও ইংরেজি)</h3>
-      <p class="tabs-note">বাংলা ও ইংরেজি দুটো আলাদা বক্সে বদলানো যায়। খালি রাখলে আসল লেখা থাকবে।</p>
-      ${rows.length ? rows.map(it => {
-        const bnVal = textBn[splKey(it.sel)] ?? it.bn;
-        const enVal = textEn[splKey(it.sel)] ?? it.en;
-        const changed = (textBn[splKey(it.sel)] !== undefined) || (textEn[splKey(it.sel)] !== undefined);
-        return `<div class="item" style="display:block;padding:16px 18px">
-          <div class="row" style="margin-bottom:10px"><span class="badge">${esc(it.sel)}</span>
-            ${changed ? '<span class="badge b-ok">বদলানো হয়েছে</span>' : ''}</div>
-          <div class="tx-row">
-            <div><label>বাংলা</label><textarea id="bn_${splKey(it.sel)}" rows="2" style="resize:vertical">${esc(bnVal)}</textarea></div>
-            <div><label>English</label><textarea id="en_${splKey(it.sel)}" rows="2" style="resize:vertical">${esc(enVal)}</textarea></div>
-          </div>
-          <div class="actions"><button class="btn sm" onclick="saveTxPair('${esc(it.sel)}')">সেভ</button>
-            <button class="btn ghost sm" onclick="resetTxPair('${esc(it.sel)}')">ডিফল্ট</button></div>
-        </div>`;
-      }).join('') : `<div class="empty">কোনো লেখা পাওয়া যায়নি</div>`}
-    </div>
-
-    <div class="card"><h3>অন্যান্য লেখা (শুধু বাংলা)</h3>
-      ${idRows.length ? idRows.map(it => {
-        const cur = editable[it.id];
-        const val = typeof cur === 'string' ? cur : it.text;
-        return `<div class="item" style="display:block;padding:14px 16px">
-          <div class="row" style="margin-bottom:8px"><span class="badge">${esc(it.id)}</span>
-            <span class="muted">${typeof cur === 'string' ? '✎ বদলানো হয়েছে' : 'আসল লেখা'}</span></div>
-          <textarea id="t_${esc(it.id)}" rows="2" style="resize:vertical">${esc(val)}</textarea>
-          <div class="actions"><button class="btn sm" onclick="saveText('${esc(it.id)}')">সেভ</button>
-            <button class="btn ghost sm" onclick="resetText('${esc(it.id)}')">ডিফল্ট</button></div>
-        </div>`;
-      }).join('') : `<div class="empty">কোনো লেখা পাওয়া যায়নি</div>`}
-    </div>`;
-  const inp = $('tSearch');
-  if (inp) inp.oninput = e => { textSearch = e.target.value; renderTexts(); $('tSearch').focus(); };
-}
-window.saveTxPair = async sel => {
-  const k = splKey(sel);
-  const bn = $('bn_' + k).value.trim(), en = $('en_' + k).value.trim();
-  const orig = TEXT_ITEMS.find(i => i.sel === sel) || {};
-  const patch = {};
-  patch[k] = (bn && bn !== orig.bn) ? bn : null;
-  const pBn = { [k]: (bn && bn !== orig.bn) ? bn : null };
-  const pEn = { [k]: (en && en !== orig.en) ? en : null };
-  await update(ref(db, 'site_settings/text_bn'), pBn);
-  await update(ref(db, 'site_settings/text_en'), pEn);
-  notice('লেখা সেভ হয়েছে');
-};
-window.resetTxPair = async sel => {
-  const k = splKey(sel);
-  await update(ref(db, 'site_settings/text_bn'), { [k]: null });
-  await update(ref(db, 'site_settings/text_en'), { [k]: null });
-  notice('আসল লেখায় ফেরানো হয়েছে');
-};
-window.saveNotice = async () => {
-  const tg = $('nTg').value.trim();
-  if (tg && !/^https?:\/\//.test(tg)) return notice('টেলিগ্রাম লিংক https:// দিয়ে শুরু হতে হবে');
-  await update(ref(db, 'site_settings'), {
-    notice_title: $('nTitle').value.trim(),
-    notice_text: $('nText').value.trim(),
-    telegram_channel_url: tg
-  });
-  notice('নোটিশ সেভ হয়েছে');
-};
-window.saveText = async id => {
-  const v = $('t_' + id).value.trim();
-  if (!v) return notice('খালি লেখা সেভ করা যাবে না, ডিফল্টে ফেরাতে "ডিফল্ট" চাপুন');
-  await update(ref(db, 'site_settings/editable_texts'), { [id]: v });
-  notice('লেখা সেভ হয়েছে');
-};
-window.resetText = async id => {
-  await update(ref(db, 'site_settings/editable_texts'), { [id]: null });
-  notice('আসল লেখায় ফেরানো হয়েছে');
-};
-
-/* ---------- সাইটের রং ---------- */
-function renderColors() {
-  $('content').innerHTML = `
-    <div class="card"><h3>ইউজার প্যানেলের রং</h3>
-      <div class="cgrid">
-        ${COLOR_ITEMS.map(([key, label, cssVar, def]) => `
-          <div class="cbox">
-            <div class="lbl"><b>${label}</b><small>${cssVar}</small></div>
-            <input type="color" class="swatch" id="c_${key}" value="${pageColors[key] || def}">
-          </div>`).join('')}
-      </div>
-      <div class="preview" id="colorPreview">
-        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-          <span style="background:${pageColors.primaryRed || '#870315'};color:#fff;padding:12px 22px;border-radius:12px;font-weight:700">প্রধান বাটন</span>
-          <span style="background:${pageColors.gold2 || '#bea668'};color:#fff;padding:12px 22px;border-radius:12px;font-weight:700">সোনালি</span>
-          <span style="color:${pageColors.textDark || '#1c1c1c'};font-weight:700">মূল লেখা</span>
-          <span style="color:${pageColors.textMuted || '#6b6b6b'}">হালকা লেখা</span>
-        </div>
-      </div>
-      <div class="actions"><button class="btn" onclick="saveColors()">সেভ করুন</button>
-        <button class="btn ghost" onclick="resetColors()">ডিফল্ট রং</button></div>
-    </div>
-    <p class="muted">সাইটের নাম এখান থেকে বদলানো যায় না।</p>`;
-  COLOR_ITEMS.forEach(([key]) => {
-    const el = $('c_' + key);
-    if (el) el.oninput = () => {};
-  });
-}
-window.saveColors = async () => {
-  const out = {};
-  COLOR_ITEMS.forEach(([key]) => { out[key] = $('c_' + key).value; });
-  await update(ref(db, 'site_settings'), { page_colors: out });
-  notice('রং সেভ হয়েছে');
-};
-window.resetColors = async () => {
-  await update(ref(db, 'site_settings'), { page_colors: null });
-  notice('ডিফল্ট রং ফেরানো হয়েছে');
-};
-
-/* ---------- পেমেন্ট নম্বর ---------- */
-function renderGateways() {
-  const b = gateways.bkash || {}, n = gateways.nagad || {};
-  $('content').innerHTML = `
-    <div class="grid2">
-      <div class="card"><h3>বিকাশ</h3>
-        <label>এজেন্ট নম্বর (Send Money)</label><input id="gwBkash" value="${esc(b.number || '')}" placeholder="01XXXXXXXXX">
-        <div class="actions"><button class="btn" onclick="saveGateway('bkash')">সেভ করুন</button></div>
-      </div>
-      <div class="card"><h3>নগদ</h3>
-        <label>এজেন্ট নম্বর (Send Money)</label><input id="gwNagad" value="${esc(n.number || '')}" placeholder="01XXXXXXXXX">
-        <div class="actions"><button class="btn" onclick="saveGateway('nagad')">সেভ করুন</button></div>
-      </div>
-    </div>
-    <p class="muted">এই নম্বরগুলো ইউজারের ডিপোজিট পেজে দেখাবে। ইউজারকে এখানে অবশ্যই Send Money করতে হবে।</p>`;
-}
-window.saveGateway = async m => {
-  const v = ($(m === 'bkash' ? 'gwBkash' : 'gwNagad').value || '').trim();
-  if (!/^01[3-9]\d{8}$/.test(v)) return notice('সঠিক ১১ ডিজিটের নম্বর দিন');
-  await update(ref(db), { [`gateways/${m}/number`]: v });
-  notice('নম্বর সেভ হয়েছে');
-};
-
-/* ---------- সাপোর্ট লিংক ---------- */
-function renderSupport() {
-  $('content').innerHTML = `
-    <div class="card"><h3>লিংক</h3>
-      <div class="grid3">
-        <div><label>কাস্টমার সার্ভিস</label><input id="sSupport" value="${esc(support.support || '')}" placeholder="https://t.me/..."></div>
-        <div><label>টেলিগ্রাম চ্যানেল</label><input id="sChannel" value="${esc(support.channel || '')}" placeholder="https://t.me/..."></div>
-        <div><label>টেলিগ্রাম গ্রুপ</label><input id="sGroup" value="${esc(support.group || '')}" placeholder="https://t.me/..."></div>
-      </div>
-      <div class="actions"><button class="btn" onclick="saveSupport()">সেভ করুন</button></div>
-    </div>`;
-}
-window.saveSupport = async () => {
-  const v = { support: $('sSupport').value.trim(), channel: $('sChannel').value.trim(), group: $('sGroup').value.trim() };
-  for (const k of Object.keys(v)) if (v[k] && !/^https?:\/\//.test(v[k])) return notice('লিংক https:// দিয়ে শুরু হতে হবে');
-  await update(ref(db), { support_links: v });
-  notice('লিংক সেভ হয়েছে');
-};
-
-/* ---------- সাইট নিয়ম ---------- */
-function renderSettings() {
-  $('content').innerHTML = `
-    <div class="grid2">
-      <div class="card"><h3>রেফার কমিশন (ডিপোজিটের %)</h3>
-        <div class="grid3">
-          <div><label>১ম %</label><input id="r1" type="number" min="0" step="0.01" value="${cfg.rates[0]}"></div>
-          <div><label>২য় %</label><input id="r2" type="number" min="0" step="0.01" value="${cfg.rates[1]}"></div>
-          <div><label>৩য় %</label><input id="r3" type="number" min="0" step="0.01" value="${cfg.rates[2]}"></div>
-        </div>
-        <div class="actions"><button class="btn" onclick="saveRates()">সেভ করুন</button></div>
-      </div>
-      <div class="card"><h3>রেজিস্ট্রেশন বোনাস</h3>
-        <label>বোনাস (৳)</label><input id="regBonus" type="number" min="0" step="1" value="${cfg.regBonus}">
-        <div class="actions"><button class="btn" onclick="saveBonus()">সেভ করুন</button></div>
-      </div>
-    </div>
-    <div class="card"><h3>উত্তোলন</h3>
-      <div class="grid2">
-        <div><label>সর্বনিম্ন উত্তোলন (৳)</label><input id="wMin" type="number" min="0" step="1" value="${cfg.wdMin}"></div>
-        <div><label>উত্তোলন চার্জ (%)</label><input id="wFee" type="number" min="0" max="100" step="0.01" value="${cfg.wdFee}"></div>
-        <div><label>শুরুর সময়</label><input id="wStart" type="time" value="${esc(cfg.wdStart)}"></div>
-        <div><label>শেষ সময়</label><input id="wEnd" type="time" value="${esc(cfg.wdEnd)}"></div>
-      </div>
-      <p class="muted" style="margin:12px 0">উদাহরণ: সর্বনিম্ন ৳200, চার্জ ১০% হলে ব্যালেন্স থেকে ৳200 কাটবে, ইউজার পাবে ৳180।</p>
-      <div class="actions"><button class="btn" onclick="saveWithdraw()">সেভ করুন</button></div>
-    </div>
-    <div class="card"><h3>উত্তোলনে KYC (KYC for Withdrawal)</h3>
-      <label style="display:flex;align-items:center;gap:10px;cursor:pointer">
-        <input id="kycReq" type="checkbox" ${cfg.kycReq ? 'checked' : ''} style="width:20px;height:20px">
-        <span><b>উত্তোলনে KYC বাধ্যতামূলক</b> <span class="muted">(চালু = KYC অনুমোদন ছাড়া উত্তোলন বন্ধ)</span><br>
-        <b>KYC required for withdrawal</b> <span class="muted">(ON = withdrawal blocked until KYC is approved)</span></span>
-      </label>
-      <p class="muted" style="margin:10px 0">বন্ধ (OFF) থাকলে KYC ছাড়াই স্বাভাবিকভাবে উত্তোলন চলবে. / When OFF, withdrawals run normally without KYC.</p>
-      <div class="actions"><button class="btn" onclick="saveKycReq()">সেভ করুন / Save</button></div>
-    </div>`;
-}
-window.saveRates = async () => {
-  const arr = ['r1','r2','r3'].map(i => Math.max(0, num($(i).value)));
-  await update(ref(db, 'site_settings'), { referral_commission_rates: arr });
-  notice('সেভ হয়েছে');
-};
-window.saveBonus = async () => {
-  await update(ref(db, 'site_settings'), { registration_bonus: Math.max(0, Math.floor(num($('regBonus').value))) });
-  notice('সেভ হয়েছে');
-};
-window.saveWithdraw = async () => {
-  const w = Math.max(0, Math.floor(num($('wMin').value)));
-  const fee = Math.min(100, Math.max(0, num($('wFee').value)));
-  await update(ref(db, 'site_settings'), {
-    withdrawal_min_amount: w,
-    minimum_withdrawal: w,
-    withdrawal_fee_percent: fee,
-    withdrawal_start_time: $('wStart').value || '10:00',
-    withdrawal_end_time: $('wEnd').value || '17:00'
-  });
-  notice('সেভ হয়েছে');
-};
-
-
-/* ---------- KYC যাচাই ---------- */
-let kycFilter = 'pending';
-function renderKyc() {
-  const rows = Object.entries(users)
-    .filter(([, u]) => u && u.kyc && u.kyc.nid)
-    .filter(([, u]) => (u.kyc.status || 'pending') === kycFilter)
-    .sort((x, y) => num(y[1].kyc.submittedAt) - num(x[1].kyc.submittedAt));
-  const tabs = [['pending', 'অপেক্ষমাণ · Pending'], ['approved', 'অনুমোদিত · Approved'], ['rejected', 'প্রত্যাখ্যাত · Rejected']]
-    .map(([k, l]) => `<button class="btn ${kycFilter === k ? 'ok' : ''} sm" onclick="setKycFilter('${k}')">${l}</button>`).join(' ');
-  const img = src => src
-    ? `<a href="${src}" target="_blank"><img src="${src}" style="width:100%;max-height:240px;object-fit:contain;border-radius:12px;border:1px solid #e0cd97;background:#fff"></a>`
-    : '<span class="muted">ছবি নেই</span>';
-  $('content').innerHTML = `<div class="actions" style="margin-bottom:12px">${tabs}</div>` +
-    (rows.length ? rows.map(([phone, u]) => {
-      const k = u.kyc;
-      return `<div class="item" style="flex-direction:column;align-items:stretch">
-        <div><b>${esc(k.name || '')}</b> <span class="muted">${esc(phone)}</span> · NID: <b>${esc(k.nid || '')}</b> · <span class="muted">${fmt(k.submittedAt)}</span></div>
-        <div class="grid2" style="margin-top:10px">${img(k.front)}${img(k.back)}</div>
-        ${kycFilter === 'pending' ? `<div class="actions" style="justify-content:flex-end;margin-top:10px">
-          <button class="btn ok sm" onclick="kycSet('${esc(phone)}','approved')">অনুমোদন (Approve)</button>
-          <button class="btn bad sm" onclick="kycSet('${esc(phone)}','rejected')">রিজেক্ট (Reject)</button></div>` : ''}
-      </div>`;
-    }).join('') : '<div class="empty">এই তালিকায় কিছু নেই</div>');
-}
-window.setKycFilter = k => { kycFilter = k; renderKyc(); };
-window.kycSet = async (phone, status) => {
-  await update(ref(db, 'users/' + phone + '/kyc'), { status, reviewedAt: Date.now() });
-  notice(status === 'approved' ? 'KYC অনুমোদিত হয়েছে' : 'KYC প্রত্যাখ্যাত হয়েছে');
-};
-window.saveKycReq = async () => {
-  await update(ref(db, 'site_settings'), { kyc_required_for_withdrawal: $('kycReq').checked });
-  notice('সেভ হয়েছে');
-};
-
-/* ---------- এরর সুরক্ষা ---------- */
-['creditUser','debitUser','grantPackage','removePackage','toggleBan','saveAccount','manualDeposit','approveDeposit','rejectDeposit','approveWithdraw','rejectWithdraw','saveQuick','resetQuick','saveDepMin','addQuick','savePackage','deletePackage','saveGift','deleteGift','saveTxPair','resetTxPair','saveNotice','saveText','resetText','saveColors','resetColors','saveGateway','saveSupport','saveRates','saveBonus','saveWithdraw'].forEach(n => {
-  const f = window[n];
-  if (typeof f !== 'function') return;
-  window[n] = (...a) => Promise.resolve().then(() => f(...a)).catch(e => notice(friendlyErr(e)));
-});
-</script>
-</body>
-</html>
+    <div class="glass-note"><b>${esc(w.userName || '—')}</b> · ${esc(w.userPhone)} · ${esc(w.method || '')}</div>
+    ${pending ? `<div class="act-grid">
+      <button class="hold-btn" id="holdWd"><span class="hf"></span><span class="hl">ধরে রাখুন: পেমেন্ট সম্পন্ন</span></button>
+      <button class="btn bad" onclick="rejectWithdraw('${esc(id)}');closeWd()">রিজেক্ট (ফেরত)</button
